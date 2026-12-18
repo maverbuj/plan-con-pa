@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark" id="meta-tema">
+<script>try{var t=localStorage.getItem("tema-jorge");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="icon" href="data:,">
+<title>Plan de trabajo con Pa</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plan con Pa">
+<meta name="theme-color" content="#0a1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+
+<style>
+:root, :root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1120; --bg2:#0e1830; --glow:#1a2c52; --card:#14213c; --card2:#182747;
+  --ink:#f4f1e8; --muted:#b9c2d8; --line:#2a3c63;
+  --amber:#f2b25c; --amber-fill:#f2b25c; --amber-deep:#d98a2b; --amber-ink:#2a1a04;
+  --teal:#4fd1b5; --rose:#f08cae; --sky:#6cb8f5; --violet:#b79bf2; --green:#8fd694;
+  --coral:#f2997a; --focus:#ffd9a0;
+  --track:rgba(255,255,255,.11); --soft:rgba(255,255,255,.06);
+  --nav-bg:rgba(10,17,32,.94); --audio-a:#1d3260; --audio-b:#14213c;
+  --hoy-a:#26355c; --hoy-b:#182747;
+  --teal-bg:rgba(79,209,181,.16); --rose-bg:rgba(240,140,174,.16);
+  --green-bg:rgba(143,214,148,.16); --sky-bg:rgba(108,184,245,.16);
+  --violet-bg:rgba(183,155,242,.16); --coral-bg:rgba(242,153,122,.16);
+  --teal-soft:rgba(79,209,181,.16); --amber-soft:rgba(242,178,92,.16);
+  --amber-line:rgba(242,178,92,.35);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3ead8; --bg2:#f6f0e2; --glow:#fff3d6; --card:#fffaf0; --card2:#f3ead8;
+  --ink:#2b261c; --muted:#5d5648; --line:#ddd0b8;
+  --amber:#9c5f0a; --amber-fill:#eaa64a; --amber-deep:#c97f1e; --amber-ink:#2a1a04;
+  --teal:#0f7666; --rose:#b83a63; --sky:#1d6fb8; --violet:#6d4fc2; --green:#2e7d3b;
+  --coral:#b5502a; --focus:#9c5f0a;
+  --track:rgba(43,38,28,.14); --soft:rgba(43,38,28,.06);
+  --nav-bg:rgba(250,244,231,.95); --audio-a:#fff3d9; --audio-b:#fdf8ec;
+  --hoy-a:#f7e8c8; --hoy-b:#f3ead8;
+  --teal-bg:rgba(15,118,102,.13); --rose-bg:rgba(184,58,99,.12);
+  --green-bg:rgba(46,125,59,.13); --sky-bg:rgba(29,111,184,.12);
+  --violet-bg:rgba(109,79,194,.12); --coral-bg:rgba(181,80,42,.12);
+  --teal-soft:rgba(15,118,102,.14); --amber-soft:rgba(234,166,74,.24);
+  --amber-line:rgba(156,95,10,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;color:var(--ink);
+  background:radial-gradient(120% 60% at 50% -10%,var(--glow) 0%,var(--bg2) 45%,var(--bg) 100%) fixed,var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:19px;line-height:1.55;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+main{max-width:880px;margin:0 auto;padding:80px 18px 40px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.18;margin:0}
+h1{font-size:clamp(34px,8vw,50px)}
+h2{font-size:clamp(26px,6vw,34px)}
+p{margin:0 0 14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+svg.ic{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+.view{display:none}
+.view.activa{display:block;animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+.saludo{display:flex;align-items:center;gap:12px;color:var(--amber);font-size:20px;font-weight:700;margin-bottom:8px}
+.saludo svg{width:26px;height:26px}
+.lead{color:var(--muted);font-size:20px;margin:14px 0 22px;max-width:36em}
+.lead strong{color:var(--ink)}
+
+.audio-card{background:linear-gradient(150deg,var(--audio-a),var(--audio-b) 70%);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
+.audio-top{display:flex;gap:18px;align-items:center}
+.play{flex:0 0 auto;width:78px;height:78px;border-radius:50%;background:var(--amber-fill);color:var(--amber-ink);display:grid;place-items:center;box-shadow:0 6px 24px rgba(242,178,92,.35);transition:transform .15s ease}
+.play:active{transform:scale(.94)}
+.play svg{width:34px;height:34px;fill:currentColor;stroke:none}
+.audio-card h2{font-size:26px}
+.audio-card .sub{color:var(--muted);margin:4px 0 0;font-size:17px}
+.audio-bar{height:10px;border-radius:999px;background:var(--track);margin:18px 0 8px;overflow:hidden}
+.audio-bar>i{display:block;height:100%;width:0;background:var(--amber-fill);border-radius:999px}
+.audio-tiempos{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.leer{margin-top:14px;width:100%;min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--soft);font-weight:750;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.leer svg{width:22px;height:22px;transition:transform .2s ease}
+.leer[aria-expanded="true"] svg{transform:rotate(180deg)}
+.transcript{display:none;color:var(--muted);font-size:18px;padding:16px 4px 2px}
+.transcript.abierta{display:block}
+.transcript p{margin-bottom:10px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
+.panel>h2{font-size:25px;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:17px;margin-bottom:16px}
+
+.resumen-grid{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.anillo{position:relative;width:132px;height:132px;flex:0 0 auto}
+.anillo>svg{transform:rotate(-90deg)}
+.anillo .centro{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.anillo .pct{font-size:34px;font-weight:800;line-height:1}
+.anillo .rot{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-width:220px}
+.stat{background:var(--card2);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{color:var(--muted);font-size:15px}
+
+.barras{display:grid;gap:6px;margin-top:6px}
+.barra-fila{display:grid;grid-template-columns:34px 1fr 52px;gap:12px;align-items:center;width:100%;text-align:left;padding:6px 0;min-height:56px;border-radius:12px}
+.barra-fila svg.ic{width:28px;height:28px}
+.barra-fila .nombre{font-weight:700;font-size:17px;display:block;margin-bottom:5px}
+.pista{display:block;height:14px;border-radius:999px;background:var(--track);overflow:hidden}
+.pista>i{display:block;height:100%;border-radius:999px}
+.barra-fila .valor{font-weight:800;font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
+
+.dias-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;margin-top:10px}
+.dia-col{display:grid;justify-items:center;gap:7px}
+.dia-col .columna{width:100%;max-width:54px;height:110px;border-radius:12px 12px 6px 6px;background:var(--soft);border:1px dashed var(--line);position:relative;overflow:hidden}
+.dia-col .relleno{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--amber-fill),var(--amber-deep))}
+.dia-col.hoy .columna{border:1px solid var(--amber)}
+.dia-col .num-dia{font-weight:800;font-size:17px}
+.dia-col .rot-dia{color:var(--muted);font-size:13px;text-align:center;line-height:1.25}
+.dia-col .pct-dia{font-weight:800;color:var(--amber);font-size:16px;min-height:22px}
+
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.dia-card{flex:0 0 78%;max-width:340px;scroll-snap-align:center;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:20px}
+@media(min-width:640px){.dia-card{flex-basis:46%}}
+.dia-card.hoy{border-color:var(--amber);background:linear-gradient(160deg,var(--hoy-a),var(--hoy-b))}
+.dia-card .cuando{color:var(--amber);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.05em}
+.dia-card h3{font-size:23px;margin:6px 0 8px}
+.dia-card p{color:var(--muted);margin:0;font-size:17px}
+.estado{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.estado.pendiente{background:var(--soft);color:var(--muted)}
+.estado.ahora{background:var(--amber-soft);color:var(--amber)}
+.puntos{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.puntos i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.puntos i.on{background:var(--amber)}
+.desliza{text-align:center;color:var(--muted);font-size:15px;margin-top:10px}
+
+.mosaicos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mosaico{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;min-height:172px;display:flex;flex-direction:column;gap:8px;transition:transform .15s ease}
+.mosaico:active{transform:scale(.97)}
+.mosaico.ancho{grid-column:1/-1;min-height:0}
+.mosaico .icono{width:58px;height:58px;border-radius:18px;display:grid;place-items:center}
+.mosaico .titulo{font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1.25}
+.mosaico .pie{margin-top:auto;display:flex;align-items:center;gap:10px}
+.mosaico .pie .pista{flex:1;height:10px}
+.mosaico .pie b{font-size:17px}
+.mosaico .flecha{color:var(--muted);font-size:15px;font-weight:700}
+
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px 8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:750;font-size:17px;margin-bottom:18px}
+.volver svg{width:22px;height:22px}
+.frente-head{display:flex;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.frente-head .icono{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;flex:0 0 auto}
+.frente-head .icono svg{width:40px;height:40px}
+.frente-head .kicker{color:var(--muted);font-weight:750;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.frente-head h2{flex:1;min-width:180px}
+.anillo-mini{position:relative;width:86px;height:86px;flex:0 0 auto}
+.anillo-mini>svg{transform:rotate(-90deg)}
+.anillo-mini .centro{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:20px}
+.label{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin:22px 0 8px}
+.label:first-of-type{margin-top:4px}
+ul.plain{margin:0;padding-left:24px}
+ul.plain li{margin-bottom:10px}
+.contexto{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:18px;padding:18px;margin-top:22px}
+.contexto .label{margin-top:0}
+.contexto p:last-child{margin-bottom:0;color:var(--muted)}
+
+details.grupo{border:1px solid var(--line);border-radius:18px;background:var(--card2);margin-top:12px;overflow:hidden}
+details.grupo summary{cursor:pointer;min-height:64px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:19px;padding:14px 18px;list-style:none}
+details.grupo summary::-webkit-details-marker{display:none}
+details.grupo summary .cuenta{margin-left:auto;color:var(--muted);font-size:15px;font-weight:700;white-space:nowrap}
+details.grupo summary .mas{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--amber-fill);color:var(--amber-ink);font-size:24px;font-weight:800;line-height:1;transition:transform .2s ease}
+details.grupo[open] summary .mas{transform:rotate(45deg)}
+details.grupo .cuerpo{padding:2px 20px 14px}
+ol.q{margin:0;padding-left:28px}
+ol.q li{margin-bottom:13px;padding-left:4px}
+ol.q li::marker{font-weight:800;color:var(--amber)}
+.intro-q{color:var(--muted)}
+
+.entre-frentes{display:flex;gap:12px;margin-top:26px}
+.entre-frentes button{flex:1;min-height:60px;border:1px solid var(--line);border-radius:16px;background:var(--card);font-weight:750;font-size:16px;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.entre-frentes svg{width:20px;height:20px}
+.entre-frentes button:disabled{opacity:.35}
+.pista-desliza{text-align:center;color:var(--muted);font-size:15px;margin-top:14px}
+
+.tema-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:30;
+  display:flex;align-items:center;gap:9px;min-height:50px;padding:10px 17px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink);font-weight:800;font-size:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.tema-toggle svg{width:24px;height:24px;color:var(--amber)}
+.tema-toggle .luna,.tema-toggle .txt-oscuro{display:none}
+:root[data-theme="light"] .tema-toggle .luna{display:block}
+:root[data-theme="light"] .tema-toggle .sol{display:none}
+:root[data-theme="light"] .tema-toggle .txt-oscuro{display:inline}
+:root[data-theme="light"] .tema-toggle .txt-claro{display:none}
+body,.panel,.mosaico,.dia-card,.audio-card,nav.inferior,.tema-toggle{transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.subfrente{border-top:2px solid var(--line);margin-top:30px;padding-top:24px}
+.subfrente-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.subfrente-head .icono{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}
+.subfrente-head h3{font-size:24px}
+.subfrente .contexto{margin-top:18px}
+
+footer{color:var(--muted);font-size:17px;padding:10px 6px 0;text-align:center}
+footer strong{color:var(--ink)}
+
+nav.inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav.inferior .fila{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+nav.inferior button{min-height:58px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:750;padding:0 1px}
+nav.inferior button svg{width:25px;height:25px}
+nav.inferior button.activo{background:var(--card2);color:var(--amber)}
+</style>
+</head>
+<body>
+<button class="tema-toggle" id="btn-tema" aria-pressed="false" aria-label="Cambiar a tema claro">
+  <svg class="ic sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+  <svg class="ic luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
+  <span class="txt-claro">Tema claro</span><span class="txt-oscuro">Tema oscuro</span>
+</button>
+<main>
+
+<!-- ================= INICIO ================= -->
+<section class="view activa" id="vista-inicio" aria-label="Inicio">
+  <p class="saludo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg> Hola, Pa. Buenos días.</p>
+  <h1>Nuestro plan, 17 al 22 de diciembre</h1>
+  <p class="lead">Seis frentes de trabajo, paso a paso y sin apuro, hasta el martes 22, cuando vuelvas a casa. <strong>Hoy es viernes, tu primer día completo acá:</strong> probamos tu grabador, cuidamos tu memoria y arrancamos tranquilos. Tocá una tarjeta para entrar a cada tema, y deslizá para moverte entre ellos.</p>
+
+  <div class="audio-card">
+    <div class="audio-top">
+      <button class="play" id="btn-play" aria-label="Escuchar el resumen de hoy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono-play" d="M8 5.5v13l11-6.5Z"/></svg>
+      </button>
+      <div>
+        <h2>Resumen de hoy</h2>
+        <p class="sub">Viernes 18 de diciembre · un audio corto para arrancar. Cada mañana llega uno nuevo, con lo logrado y el foco del día.</p>
+      </div>
+    </div>
+    <div class="audio-bar" aria-hidden="true"><i id="audio-progreso"></i></div>
+    <div class="audio-tiempos"><span id="audio-actual">0:00</span><span id="audio-total">–:––</span></div>
+    <audio id="audio-hoy" preload="metadata" src="audio-resumen.mp3"></audio>
+    <button class="leer" id="btn-leer" aria-expanded="false" aria-controls="texto-audio">
+      Leer el texto
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="transcript" id="texto-audio">
+      <p>Hola, Pa. Buenos días, y bienvenido a tu primer día completo de trabajo acá en Arlington.</p>
+      <p>Ayer dimos un paso grande: llegaste bien, nos vimos en el aeropuerto con Río, y ya tenés esta página con nuestros seis temas para seguir juntos hasta el martes. Anoche la viste, y eso ya nos pone en marcha.</p>
+      <p>Hoy viernes es un día de arranque tranquilo, sin apuro. Llegan dos cosas que pedimos para vos: tu grabador nuevo para guardar conversaciones y notas de voz, y el magnesio para estos meses. Primero vamos a revisar juntos, con calma, que todo esté bien para empezar el magnesio, y te voy a dar tu tarjeta con las indicaciones claras.</p>
+      <p>Después vamos a probar el grabador en tu teléfono, paso a paso: una llamada, una conversación en familia y una nota de voz caminando. La idea es que lo sientas simple y tuyo. También vamos a cuidar tu memoria de ChatGPT: copiar lo importante y pedir la copia completa, para que nada de lo que ya construiste se pierda. Y si queda energía, hacemos nuestra primera charla grabada, cortita, para empezar a armar tu memoria.</p>
+      <p>Pa, no tenés que preparar nada. Solo conversar, probar y decirnos qué te gusta y qué no. Nosotros armamos el resto. Hoy empezamos, y lo hacemos juntos.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Cómo vamos</h2>
+    <p class="sub">Ayer llegaste y el plan quedó en marcha. Hoy probamos tu grabador y cuidamos tu memoria.</p>
+    <div class="resumen-grid">
+      <div class="anillo" role="img" aria-label="Avance general: 10 por ciento">
+        <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+          <circle cx="66" cy="66" r="54" fill="none" style="stroke:var(--track)" stroke-width="14"/>
+          <circle cx="66" cy="66" r="54" fill="none" style="stroke:var(--amber-fill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="33.9 339.3"/>
+        </svg>
+        <div class="centro"><div><div class="pct">10%</div><div class="rot">avance general</div></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>Día 2 de 6</b><span>viernes 18, arranque</span></div>
+        <div class="stat"><b>6 frentes</b><span>uno por tema, tocá y entrá</span></div>
+        <div class="stat"><b>Hoy viernes</b><span>pruebas tranquilas, sin apuro</span></div>
+        <div class="stat"><b>Martes 22</b><span>cierre y vuelo a casa</span></div>
+      </div>
+    </div>
+
+    <p class="label" style="margin-top:26px">Avance por frente</p>
+    <div class="barras">
+      <button class="barra-fila" data-ir="frente-1" style="color:var(--teal)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">1 · Tu asistente de IA</span><span class="pista"><i style="width:25%;background:var(--teal)"></i></span></span>
+        <span class="valor">25%</span>
+      </button>
+      <button class="barra-fila" data-ir="frente-2" style="color:var(--rose)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">2 · Tu salud</span><span class="pista"><i style="width:10%;background:var(--rose)"></i></span></span>
+        <span class="valor">10%</span>
+      </button>
+      <button class="barra-fila" data-ir="frente-3" style="color:var(--coral)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">3 · Tus negocios</span><span class="pista"><i style="width:5%;background:var(--coral)"></i></span></span>
+        <span class="valor">5%</span>
+      </button>
+      <button class="barra-fila" data-ir="frente-4" style="color:var(--green)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">4 · Mar de las Pampas</span><span class="pista"><i style="width:5%;background:var(--green)"></i></span></span>
+        <span class="valor">5%</span>
+      </button>
+      <button class="barra-fila" data-ir="frente-5" style="color:var(--sky)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">5 · Inversiones en EE. UU.</span><span class="pista"><i style="width:10%;background:var(--sky)"></i></span></span>
+        <span class="valor">10%</span>
+      </button>
+      <button class="barra-fila" data-ir="frente-6" style="color:var(--violet)">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>
+        <span><span class="nombre" style="color:var(--ink)">6 · Tus próximos 10 años</span><span class="pista"><i style="width:5%;background:var(--violet)"></i></span></span>
+        <span class="valor">5%</span>
+      </button>
+    </div>
+
+    <p class="label" style="margin-top:26px">Avance por día</p>
+    <div class="dias-chart" role="img" aria-label="Avance por día: jueves 17, 8 por ciento; viernes 18, 10 por ciento. Los demás días se completan cada mañana.">
+      <div class="dia-col"><span class="pct-dia">8%</span><div class="columna"><div class="relleno" style="height:8%"></div></div><span class="num-dia">17</span><span class="rot-dia">jue · Hecho</span></div>
+      <div class="dia-col hoy"><span class="pct-dia">10%</span><div class="columna"><div class="relleno" style="height:10%"></div></div><span class="num-dia">18</span><span class="rot-dia">vie · hoy</span></div>
+      <div class="dia-col"><span class="pct-dia"></span><div class="columna"></div><span class="num-dia">19</span><span class="rot-dia">sáb</span></div>
+      <div class="dia-col"><span class="pct-dia"></span><div class="columna"></div><span class="num-dia">20</span><span class="rot-dia">dom</span></div>
+      <div class="dia-col"><span class="pct-dia"></span><div class="columna"></div><span class="num-dia">21</span><span class="rot-dia">lun</span></div>
+      <div class="dia-col"><span class="pct-dia"></span><div class="columna"></div><span class="num-dia">22</span><span class="rot-dia">mar · vuelo</span></div>
+    </div>
+    <p class="sub" style="margin:12px 0 0">Cada mañana se suma el avance del día anterior. Mirá cómo crece la semana.</p>
+  </div>
+
+  <div class="panel">
+    <h2>La semana, día por día</h2>
+    <p class="sub">Deslizá las tarjetas para ver qué toca cada día.</p>
+    <div class="tira" id="tira-dias">
+      <article class="dia-card">
+        <span class="cuando">Jueves 17</span>
+        <h3>Llegada y plan</h3>
+        <p>Llegaste bien, nos encontramos con Río y definimos este plan de seis frentes. Anoche viste esta página y nos dijiste que estás listo.</p>
+        <span class="estado">Hecho</span>
+      </article>
+      <article class="dia-card hoy">
+        <span class="cuando">Viernes 18 · hoy</span>
+        <h3>Grabador, magnesio y memoria</h3>
+        <p>Hoy llegan tu grabador y tu magnesio. Los probamos juntos, hacemos la revisión tranquila antes de la primera toma, cuidamos tu memoria de ChatGPT y, si hay energía, hacemos la primera charla grabada cortita.</p>
+        <span class="estado ahora">Estamos acá</span>
+      </article>
+      <article class="dia-card">
+        <span class="cuando">Sábado 19</span>
+        <h3>Armamos tu asistente</h3>
+        <p>A la tarde o a la noche, con calma, construimos tu asistente y tu carpeta de memoria. La mañana es de un arreglo en casa, así que este día lo tomamos sin apuro.</p>
+        <span class="estado pendiente">Mañana</span>
+      </article>
+      <article class="dia-card">
+        <span class="cuando">Domingo 20 y lunes 21</span>
+        <h3>Prueba y fondo</h3>
+        <p>Probás el asistente solo, a tu ritmo, y hacemos las charlas de fondo: salud y negocios el domingo; Mar de las Pampas, inversiones y tus próximos 10 años el lunes.</p>
+        <span class="estado pendiente">Por venir</span>
+      </article>
+      <article class="dia-card">
+        <span class="cuando">Martes 22</span>
+        <h3>Cierre y vuelo</h3>
+        <p>Cerramos con calma, repasamos lo logrado y volás de vuelta a casa.</p>
+        <span class="estado pendiente">Por venir</span>
+      </article>
+    </div>
+    <div class="puntos" id="puntos-dias" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="desliza">Deslizá para ver los demás días →</p>
+  </div>
+
+  <h2 style="margin:26px 0 6px">Los seis frentes</h2>
+  <p class="lead" style="margin:0 0 16px;font-size:18px">Tocá uno para entrar. Adentro: dónde estamos, el próximo paso y las preguntas para conversar.</p>
+  <div class="mosaicos">
+    <button class="mosaico" data-ir="frente-1">
+      <span class="icono" style="background:var(--teal-bg);color:var(--teal)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
+      <span class="titulo">Tu asistente de inteligencia artificial</span>
+      <span class="pie"><span class="pista"><i style="width:25%;background:var(--teal)"></i></span><b>25%</b></span>
+      <span class="flecha">Entrar →</span>
+    </button>
+    <button class="mosaico" data-ir="frente-2">
+      <span class="icono" style="background:var(--rose-bg);color:var(--rose)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg></span>
+      <span class="titulo">Tu salud</span>
+      <span class="pie"><span class="pista"><i style="width:10%;background:var(--rose)"></i></span><b>10%</b></span>
+      <span class="flecha">Entrar →</span>
+    </button>
+    <button class="mosaico" data-ir="frente-3">
+      <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg></span>
+      <span class="titulo">Tus negocios: seguros y clínica</span>
+      <span class="pie"><span class="pista"><i style="width:5%;background:var(--coral)"></i></span><b>5%</b></span>
+      <span class="flecha">Entrar →</span>
+    </button>
+    <button class="mosaico" data-ir="frente-4">
+      <span class="icono" style="background:var(--green-bg);color:var(--green)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg></span>
+      <span class="titulo">Proyecto Mar de las Pampas</span>
+      <span class="pie"><span class="pista"><i style="width:5%;background:var(--green)"></i></span><b>5%</b></span>
+      <span class="flecha">Entrar →</span>
+    </button>
+    <button class="mosaico" data-ir="frente-5">
+      <span class="icono" style="background:var(--sky-bg);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg></span>
+      <span class="titulo">Tus inversiones en Estados Unidos</span>
+      <span class="pie"><span class="pista"><i style="width:10%;background:var(--sky)"></i></span><b>10%</b></span>
+      <span class="flecha">Entrar →</span>
+    </button>
+    <button class="mosaico" data-ir="frente-6">
+      <span class="icono" style="background:var(--violet-bg);color:var(--violet)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+      <span class="titulo">Tus próximos 10 años</span>
+      <span class="pie"><span class="pista"><i style="width:5%;background:var(--violet)"></i></span><b>5%</b></span>
+      <span class="flecha">El frente que le da sentido a todos los demás. Entrar →</span>
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>Dónde estamos hoy</h2>
+    <p>Llegaste bien y ya estamos en marcha. Ayer definimos los seis frentes, esta página quedó lista y anoche la viste. Hoy llegan tu grabador para guardar conversaciones y notas de voz, y tu magnesio con su tarjeta de indicaciones en español. Tu asistente va a vivir en tus propias cuentas, con tu memoria en tu propio Google Drive: tuya, ordenada y lista para usar desde Buenos Aires.</p>
+    <p style="margin-bottom:0"><strong>El próximo paso de hoy, sin apuro:</strong> probar el grabador en tu teléfono con tres pruebas simples, revisar juntos riñones y medicamentos antes de la primera toma de magnesio, y cuidar tu memoria de ChatGPT copiando lo importante y pidiendo la copia completa. Vos no tenés que preparar nada: solo conversar, probar y decirnos qué te gusta.</p>
+  </div>
+</section>
+
+<!-- ================= FRENTE 1 ================= -->
+<section class="view" id="vista-frente-1" aria-label="Frente 1: tu asistente de inteligencia artificial">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--teal-bg);color:var(--teal)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
+    <div><div class="kicker">Frente 1 de 6</div><h2>Tu asistente de inteligencia artificial</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 25 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--teal)" stroke-width="9" stroke-linecap="round" stroke-dasharray="56.5 226.2"/></svg>
+      <div class="centro">25%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>El plan ya está en marcha: un asistente en español, en tus propias cuentas, con tu memoria centralizada en tu propio Google Drive en documentos que podés leer y corregir desde tu teléfono. Hoy llega tu grabador nuevo (viaim RecDot) y empezamos las primeras pruebas. También cuidamos tu memoria de ChatGPT, que ya tiene mucho contexto valioso, para que nada se pierda.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Hoy viernes 18:</strong> conectar el grabador a tu teléfono y hacer tres pruebas en vivo: una llamada, una conversación en familia y una nota de voz caminando.</li>
+      <li><strong>Hoy también:</strong> copiar tus memorias guardadas de ChatGPT, pedir la copia completa y ver si tu asistente nuevo ya está disponible en tu cuenta.</li>
+      <li><strong>Si hay energía hoy:</strong> nuestra primera charla grabada cortita, para empezar tu memoria.</li>
+      <li><strong>Sábado 19 a la tarde o a la noche:</strong> armar el asistente y crear tu carpeta de memoria. Domingo 20 y lunes 21: lo probás solo y ajustamos.</li>
+    </ul>
+    <p class="label">Preguntas para conversar</p>
+    <p class="intro-q">Tocá cada grupo para abrirlo. Son para responder hablando, mientras grabamos: sin respuestas correctas, queremos tu manera de verlo.</p>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Cómo lo usás hoy <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>¿Para qué usás ChatGPT hoy? Contame ejemplos concretos de las últimas semanas.</li>
+        <li>¿Qué conversaciones importantes ya tuviste ahí que no querrías perder?</li>
+        <li>¿Qué te frustra o te cuesta cuando lo usás? ¿Dónde te trabás?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Qué querés que haga por vos <span class="cuenta">4 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="4">
+        <li>Si tuvieras un asistente perfecto, ¿qué tres cosas le pedirías cada semana?</li>
+        <li>¿Preferís hablarle o escribirle? ¿En qué momentos del día lo usarías?</li>
+        <li>¿Qué resumen te gustaría recibir cada mañana al despertarte?</li>
+        <li>¿Qué cosas no querés que haga nunca sin tu permiso?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Tu memoria <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="8">
+        <li>¿Qué debería saber de vos para ayudarte bien: tu familia, tus negocios, tus proyectos?</li>
+        <li>¿Quiénes son las personas clave de tu vida y de tu trabajo, y qué rol tiene cada una?</li>
+        <li>¿Qué temas preferís que no se guarden en la memoria?</li>
+      </ol></div>
+    </details>
+    <div class="contexto">
+      <p class="label">Contexto que vamos construyendo</p>
+      <p>Pa ya usa ChatGPT y tiene mucha conversación y contexto guardado ahí: es una base valiosa y la vamos a cuidar. Quiere un asistente que lo ayude en español, que recuerde lo importante y que nunca envíe nada en su nombre sin que él apruebe el texto exacto. Le gustó la idea de grabar reuniones y notas de voz para que todo quede guardado y ordenado. Su asistente va a vivir en sus propias cuentas, con su memoria en su Drive, para usarlo tranquilo desde Buenos Aires. Las charlas grabadas de estos días van a completar esta sección con sus palabras.</p>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Anterior</button>
+    <button data-ir="frente-2">Frente 2: Tu salud <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">También podés deslizar el dedo hacia la izquierda para pasar al frente siguiente.</p>
+</section>
+
+<!-- ================= FRENTE 2 ================= -->
+<section class="view" id="vista-frente-2" aria-label="Frente 2: tu salud">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--rose-bg);color:var(--rose)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg></span>
+    <div><div class="kicker">Frente 2 de 6</div><h2>Tu salud</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 10 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--rose)" stroke-width="9" stroke-linecap="round" stroke-dasharray="22.6 226.2"/></svg>
+      <div class="centro">10%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>Este frente es solo tuyo: tu salud personal, separada de los negocios para trabajarla con calma. Hoy llega tu magnesio, pensado para varios meses y en envase que no es de vidrio, con su tarjeta de indicaciones en español. Antes de la primera toma hacemos juntos una revisión cortita y tranquila.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Hoy viernes 18:</strong> revisión de riñones y medicamentos con Pa, y primera toma de magnesio solo si todo está en orden.</li>
+      <li><strong>Domingo 20:</strong> la charla de salud completa, grabada: controles, turnos y qué quiere que su asistente recuerde.</li>
+      <li>De esa charla sale el panorama ordenado, con próximos pasos claros.</li>
+    </ul>
+    <p class="label">Preguntas para conversar</p>
+    <p class="intro-q">Una conversación tranquila, sin papeles. Tocá el grupo para abrirlo.</p>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Tu salud <span class="cuenta">4 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>¿Cómo te sentís hoy, en general? ¿Qué es lo que más te preocupa de tu salud?</li>
+        <li>¿Qué medicamentos tomás hoy, y quién te sigue en cada tema?</li>
+        <li>¿Cómo dormís? ¿Y cómo venís de energía durante el día?</li>
+        <li>¿Qué controles o estudios tenés pendientes, y cuáles te gustaría ordenar?</li>
+      </ol></div>
+    </details>
+    <div class="contexto">
+      <p class="label">Contexto que vamos construyendo</p>
+      <p>Pa pidió el magnesio en envase que no sea de vidrio, pensado para varios meses. La revisión previa es solo de cuidado: confirmar riñones y medicamentos que toman distancia del magnesio. Lo que Pa prefiera no guardar, no se guarda. Los detalles de salud quedan fuera de esta página: acá solo va el avance general. La charla del domingo completa esta sección.</p>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button data-ir="frente-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Frente 1</button>
+    <button data-ir="frente-3">Frente 3: Tus negocios <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">Deslizá el dedo para pasar de un frente a otro.</p>
+</section>
+
+<!-- ================= FRENTE 3 ================= -->
+<section class="view" id="vista-frente-3" aria-label="Frente 3: tus negocios">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg></span>
+    <div><div class="kicker">Frente 3 de 6</div><h2>Tus negocios</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 5 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--coral)" stroke-width="9" stroke-linecap="round" stroke-dasharray="11.3 226.2"/></svg>
+      <div class="centro">5%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>Acá van tus dos negocios, cada uno con su propio seguimiento para trabajarlos por separado y sin mezclarlos con tu salud: el negocio de seguros y la clínica médica. Todavía no hicimos la charla de fondo: es el domingo, con tiempo para cada uno.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Domingo 20:</strong> charla grabada en dos partes separadas: primero Seguros, después Clínica.</li>
+      <li>De cada parte salen sus próximos pasos, con responsables y fechas, anotados por separado acá abajo.</li>
+    </ul>
+
+    <div class="subfrente">
+      <div class="subfrente-head">
+        <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8V12c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V5.8Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span>
+        <h3>El negocio de seguros</h3>
+      </div>
+      <p class="label">Dónde estamos</p>
+      <p>Todavía no lo revisamos juntos. El domingo dejamos el panorama claro: cómo está el negocio hoy, quiénes lo llevan en el día a día, qué depende demasiado de vos y hacia dónde querés que vaya.</p>
+      <p class="label">Próximo paso</p>
+      <ul class="plain">
+        <li><strong>Domingo:</strong> la conversación de Seguros, grabada, con las preguntas de abajo.</li>
+      </ul>
+      <p class="label">Preguntas para conversar</p>
+      <details class="grupo">
+        <summary><span class="mas" aria-hidden="true">+</span> El negocio de seguros <span class="cuenta">4 preguntas</span></summary>
+        <div class="cuerpo"><ol class="q">
+          <li>Contame el negocio hoy: ¿cómo está, qué funciona bien y qué te preocupa?</li>
+          <li>¿Quiénes son las personas clave del equipo y qué hace cada una?</li>
+          <li>¿Qué parte del negocio depende demasiado de vos?</li>
+          <li>¿Cómo te gustaría que esté el negocio dentro de dos o tres años?</li>
+        </ol></div>
+      </details>
+      <div class="contexto">
+        <p class="label">Contexto que vamos construyendo</p>
+        <p>Pa tiene su empresa de seguros como uno de sus dos frentes de negocio. El domingo ordenamos cómo está hoy, quién es la persona clave, qué está pendiente y cuál es el siguiente paso. Esta sección se completa con esa charla.</p>
+      </div>
+    </div>
+
+    <div class="subfrente">
+      <div class="subfrente-head">
+        <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span>
+        <h3>La clínica médica</h3>
+      </div>
+      <p class="label">Dónde estamos</p>
+      <p>Todavía no la revisamos juntos. El domingo dejamos el panorama claro: cómo está la clínica hoy, quién la maneja en el día a día, qué decisiones hay pendientes y qué lugar querés que ocupe en tu vida.</p>
+      <p class="label">Próximo paso</p>
+      <ul class="plain">
+        <li><strong>Domingo:</strong> la conversación de la Clínica, grabada, con las preguntas de abajo.</li>
+      </ul>
+      <p class="label">Preguntas para conversar</p>
+      <details class="grupo">
+        <summary><span class="mas" aria-hidden="true">+</span> La clínica médica <span class="cuenta">4 preguntas</span></summary>
+        <div class="cuerpo"><ol class="q">
+          <li>¿Cómo está la clínica hoy: pacientes, equipo, números en líneas generales?</li>
+          <li>¿Qué decisiones importantes hay pendientes en la clínica?</li>
+          <li>¿Quién la maneja en el día a día, y qué te llega a vos para decidir?</li>
+          <li>¿Qué lugar querés que ocupe la clínica en tu vida en los próximos años?</li>
+        </ol></div>
+      </details>
+      <div class="contexto">
+        <p class="label">Contexto que vamos construyendo</p>
+        <p>La clínica médica es el segundo frente de negocio de Pa, y merece su propia mirada. El domingo ordenamos su estado, sus decisiones pendientes y su próximo paso. También vamos a ver, con calma, cómo quiere manejar un aviso administrativo que llegó a su nombre. Esta sección se completa con esa charla.</p>
+      </div>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button data-ir="frente-2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Frente 2</button>
+    <button data-ir="frente-4">Frente 4: Mar de las Pampas <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">Deslizá el dedo para pasar de un frente a otro.</p>
+</section>
+
+<!-- ================= FRENTE 4 ================= -->
+<section class="view" id="vista-frente-4" aria-label="Frente 4: proyecto Mar de las Pampas">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--green-bg);color:var(--green)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg></span>
+    <div><div class="kicker">Frente 4 de 6</div><h2>Proyecto Mar de las Pampas</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 5 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="11.3 226.2"/></svg>
+      <div class="centro">5%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>Es tu proyecto de inversión inmobiliaria en Mar de las Pampas, uno de los temas grandes de estos días. Todavía no lo abrimos en detalle: su charla es el lunes. El objetivo de esta semana es salir con claridad: en qué punto está, qué decisiones esperan y cuál es el paso siguiente.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Lunes 21:</strong> charla de 20 minutos, grabada: estado del proyecto, socios y decisiones pendientes.</li>
+      <li>De esa charla sale un próximo paso concreto, con fecha, y un resumen que queda en tu memoria.</li>
+    </ul>
+    <p class="label">Preguntas para conversar</p>
+    <p class="intro-q">Contalo como se lo contarías a un amigo: desde el principio. Tocá cada grupo para abrirlo.</p>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> El proyecto <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>¿Qué es el proyecto Mar de las Pampas? Contame la historia desde que apareció la oportunidad.</li>
+        <li>¿En qué estado está hoy: qué ya se hizo y qué falta?</li>
+        <li>¿Cuál es la idea final: vender, alquilar, quedártelo? ¿En qué plazo?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Personas y números <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="4">
+        <li>¿Quiénes son tus socios o contrapartes, y qué aporta cada uno?</li>
+        <li>En líneas generales, ¿cuánto llevás invertido y cuánto falta invertir?</li>
+        <li>¿Qué retorno esperás, y qué tiene que salir bien para lograrlo?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Riesgos y próximos pasos <span class="cuenta">4 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="7">
+        <li>¿Qué es lo que más te preocupa del proyecto hoy?</li>
+        <li>¿Hay plazos, permisos o trámites que vencen o que están trabados?</li>
+        <li>¿Qué decisión tenés pendiente y qué información te falta para tomarla?</li>
+        <li>Si pudieras delegar una parte del proyecto, ¿cuál sería?</li>
+      </ol></div>
+    </details>
+    <div class="contexto">
+      <p class="label">Contexto que vamos construyendo</p>
+      <p>El proyecto de Mar de las Pampas es importante para Pa. Queremos salir de esta semana sabiendo en qué punto está, qué decisiones esperan y cuál es el paso siguiente. La charla del lunes completa esta sección con lo que Pa cuente: su historia, su estado y sus próximos pasos.</p>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button data-ir="frente-3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Frente 3</button>
+    <button data-ir="frente-5">Frente 5: Inversiones <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">Deslizá el dedo para pasar de un frente a otro.</p>
+</section>
+
+<!-- ================= FRENTE 5 ================= -->
+<section class="view" id="vista-frente-5" aria-label="Frente 5: tus inversiones en Estados Unidos">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--sky-bg);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg></span>
+    <div><div class="kicker">Frente 5 de 6</div><h2>Tus inversiones en Estados Unidos</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 10 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--sky)" stroke-width="9" stroke-linecap="round" stroke-dasharray="22.6 226.2"/></svg>
+      <div class="centro">10%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>Ya empezamos a ordenar este tema: anoche Pa recibió un resumen claro en español, en lenguaje simple. Tenés dinero en dos bancos en Estados Unidos y la charla de fondo es el lunes, en términos generales. Los montos y datos sensibles no van en esta página: quedan entre nosotros y en tus documentos privados.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Lunes 21:</strong> charla cortita, grabada: qué hay en cada banco en términos generales, qué querés lograr y quién te ayuda hoy.</li>
+      <li>Si surge algún trámite, lo dejamos anotado con responsable y fecha, sin números de cuenta en esta página.</li>
+    </ul>
+    <p class="label">Preguntas para conversar</p>
+    <p class="intro-q">En términos generales, sin necesidad de números exactos. Tocá cada grupo para abrirlo.</p>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> El panorama <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>¿Cómo está repartido tu efectivo entre los dos bancos, en líneas generales?</li>
+        <li>¿En qué está invertido hoy y qué rendimiento te está dando?</li>
+        <li>¿Ese rendimiento te conforma, comparado con las alternativas que conocés?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Acceso y seguridad <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="4">
+        <li>¿Cómo accedés a cada cuenta desde Argentina? ¿Algo te resulta incómodo o inseguro?</li>
+        <li>¿Quiénes figuran como beneficiarios, y eso sigue reflejando tu voluntad?</li>
+        <li>Si te pasara algo, ¿tu familia sabría dónde está todo y cómo acceder?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Qué sigue <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="7">
+        <li>¿Para qué es esta plata, en tu cabeza: reserva, proyectos, familia?</li>
+        <li>¿Querés que rinda más, que esté más disponible, o que esté más simple?</li>
+        <li>¿Hay algún vencimiento o decisión cercana que tengamos que agendar?</li>
+      </ol></div>
+    </details>
+    <div class="contexto">
+      <p class="label">Contexto que vamos construyendo</p>
+      <p>Pa tiene dinero en dos bancos en Estados Unidos y quiere tenerlo claro y bien cuidado. Anoche recibió un resumen en español de cómo viene una inversión familiar, para seguirla sin esfuerzo. El lunes ordenamos el panorama general y qué quiere lograr, para que su asistente lo ayude a seguirlo sin que tenga que acordarse de todo. Sin montos ni datos de cuentas en esta página.</p>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button data-ir="frente-4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Frente 4</button>
+    <button data-ir="frente-6">Frente 6: Próximos 10 años <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">Deslizá el dedo para pasar de un frente a otro.</p>
+</section>
+
+<!-- ================= FRENTE 6 ================= -->
+<section class="view" id="vista-frente-6" aria-label="Frente 6: tus próximos 10 años">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--violet-bg);color:var(--violet)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+    <div><div class="kicker">Frente 6 de 6</div><h2>Tus próximos 10 años</h2></div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 5 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--violet)" stroke-width="9" stroke-linecap="round" stroke-dasharray="11.3 226.2"/></svg>
+      <div class="centro">5%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="label">Dónde estamos</p>
+    <p>Este es el frente que le da sentido a todos los demás: diseñar tus próximos diez años alrededor de tu bienestar. Lo guardamos para el lunes, con tiempo y sin apuro. No es un plan rígido: es una conversación tranquila sobre cómo querés vivir.</p>
+    <p class="label">Próximo paso</p>
+    <ul class="plain">
+      <li><strong>Lunes 21:</strong> charla de 25 minutos, grabada: cómo querés vivir, qué querés más y qué querés menos, familia, viajes, salud y trabajo.</li>
+      <li>De ahí sale una primera versión escrita de tu diseño de vida, que queda en tu memoria para revisarla cada tanto.</li>
+    </ul>
+    <p class="label">Preguntas para conversar</p>
+    <p class="intro-q">Preguntas para pensar en voz alta. No hay apuro ni respuestas obligadas. Tocá cada grupo para abrirlo.</p>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Cómo querés vivir <span class="cuenta">3 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>Si dentro de diez años mirás para atrás y decís "fueron diez años muy bien vividos", ¿qué pasó en esos años?</li>
+        <li>¿Cómo sería tu semana ideal: dónde estás, con quién, haciendo qué?</li>
+        <li>¿Qué cosas de tu vida de hoy querés cuidar sí o sí, y cuáles querés soltar?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Salud, familia y lugar <span class="cuenta">4 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="4">
+        <li>¿Cómo querés llegar de salud y de energía a esa etapa? ¿Qué estás dispuesto a cambiar hoy?</li>
+        <li>¿Qué lugar querés ocupar en la vida de tus hijos y tus nietos en estos años?</li>
+        <li>¿Dónde querés vivir, y cuánto tiempo en cada lugar?</li>
+        <li>¿Qué viajes o experiencias no te querés perder?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Trabajo, plata y legado <span class="cuenta">5 preguntas</span></summary>
+      <div class="cuerpo"><ol class="q" start="8">
+        <li>¿Qué lugar querés que tenga el trabajo: seguir, delegar, cerrar etapas?</li>
+        <li>¿Para qué querés que trabaje tu plata en estos diez años?</li>
+        <li>¿Qué te gustaría dejar construido o transmitido a tu familia?</li>
+        <li>¿Hay algún sueño postergado que merezca volver a la lista?</li>
+        <li>¿Qué es lo primero, chiquito y concreto, que podrías hacer este mes en esa dirección?</li>
+      </ol></div>
+    </details>
+    <div class="contexto">
+      <p class="label">Contexto que vamos construyendo</p>
+      <p>Más allá de los trámites, estos días son para pensar cómo quiere vivir Pa los próximos diez años: qué lo hace bien, qué quiere cuidar y qué sueños quiere seguir. Todo lo demás que armemos esta semana tiene que servir a eso. La charla del lunes guarda acá sus palabras.</p>
+    </div>
+  </div>
+  <div class="entre-frentes">
+    <button data-ir="frente-5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Frente 5</button>
+    <button data-ir="inicio">Volver al inicio <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+  <p class="pista-desliza">Deslizá el dedo hacia la derecha para volver al frente anterior.</p>
+</section>
+
+<footer>
+  <p><strong>Cómo funciona todo esto.</strong> Cada conversación que grabemos esta semana se transcribe y alimenta tu sistema de memoria personal, el mismo que va a usar tu asistente. Así, lo que hablemos acá no se pierde: queda ordenado, en español, en tu propio Google Drive.</p>
+  <p>Vos decidís qué se guarda y qué no. Esta página la arma y la actualiza cada día tu equipo de asistentes de inteligencia artificial, con el avance, el resumen de la mañana y el audio nuevo. Descansá, Pa: hoy empezamos tranquilos y mañana seguimos.</p>
+</footer>
+</main>
+
+<nav class="inferior" aria-label="Navegación principal">
+  <div class="fila">
+    <button data-ir="inicio" class="activo" aria-label="Inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>Inicio</button>
+    <button data-ir="frente-1" aria-label="Frente 1: asistente de IA"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>Asistente</button>
+    <button data-ir="frente-2" aria-label="Frente 2: tu salud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/></svg>Salud</button>
+    <button data-ir="frente-3" aria-label="Frente 3: tus negocios"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg>Negocios</button>
+    <button data-ir="frente-4" aria-label="Frente 4: Mar de las Pampas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M5 21h13"/></svg>Pampas</button>
+    <button data-ir="frente-5" aria-label="Frente 5: inversiones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg>Inversión</button>
+    <button data-ir="frente-6" aria-label="Frente 6: próximos 10 años"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>10 años</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var vistas = ['inicio','frente-1','frente-2','frente-3','frente-4','frente-5','frente-6'];
+  var actual = 'inicio';
+
+  function mostrar(nombre, empujar){
+    if (vistas.indexOf(nombre) === -1) nombre = 'inicio';
+    actual = nombre;
+    vistas.forEach(function(v){
+      document.getElementById('vista-' + v).classList.toggle('activa', v === nombre);
+    });
+    document.querySelectorAll('nav.inferior button').forEach(function(b){
+      b.classList.toggle('activo', b.getAttribute('data-ir') === nombre);
+    });
+    window.scrollTo(0, 0);
+    if (empujar !== false) {
+      try { history.replaceState(null, '', '#' + nombre); } catch(e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-ir]').forEach(function(el){
+    el.addEventListener('click', function(){ mostrar(el.getAttribute('data-ir')); });
+  });
+
+  // Deslizar entre frentes (y desde el inicio hacia el frente 1)
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function(e){
+    if (e.target.closest('.tira')) { x0 = null; return; }
+    var t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    var i = vistas.indexOf(actual);
+    if (dx < 0 && i < vistas.length - 1) mostrar(vistas[i + 1]);
+    if (dx > 0 && i > 0) mostrar(vistas[i - 1]);
+  }, {passive:true});
+
+  // Puntos de la tira de días
+  var tira = document.getElementById('tira-dias');
+  var puntos = document.querySelectorAll('#puntos-dias i');
+  if (tira) {
+    tira.addEventListener('scroll', function(){
+      var tarjetas = tira.querySelectorAll('.dia-card');
+      var centro = tira.scrollLeft + tira.clientWidth / 2, mejor = 0, dist = 1e9;
+      tarjetas.forEach(function(c, i){
+        var d = Math.abs(c.offsetLeft + c.clientWidth / 2 - centro);
+        if (d < dist) { dist = d; mejor = i; }
+      });
+      puntos.forEach(function(p, i){ p.classList.toggle('on', i === mejor); });
+    }, {passive:true});
+  }
+
+  // Audio de hoy: botón grande de reproducir/pausar + progreso
+  var audio = document.getElementById('audio-hoy');
+  var btn = document.getElementById('btn-play');
+  var icono = document.getElementById('icono-play');
+  var progreso = document.getElementById('audio-progreso');
+  var tActual = document.getElementById('audio-actual');
+  var tTotal = document.getElementById('audio-total');
+  function fmt(s){
+    if (!isFinite(s)) return '–:––';
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  btn.addEventListener('click', function(){
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){
+    icono.setAttribute('d', 'M7 5h4v14H7zM13 5h4v14h-4z');
+    btn.setAttribute('aria-label', 'Pausar el resumen de hoy');
+  });
+  audio.addEventListener('pause', function(){
+    icono.setAttribute('d', 'M8 5.5v13l11-6.5Z');
+    btn.setAttribute('aria-label', 'Escuchar el resumen de hoy');
+  });
+  audio.addEventListener('loadedmetadata', function(){ tTotal.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function(){
+    tActual.textContent = fmt(audio.currentTime);
+    if (audio.duration) progreso.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  audio.addEventListener('ended', function(){ progreso.style.width = '0'; tActual.textContent = '0:00'; });
+
+  // Leer el texto del audio
+  var btnLeer = document.getElementById('btn-leer');
+  var texto = document.getElementById('texto-audio');
+  btnLeer.addEventListener('click', function(){
+    var abierto = texto.classList.toggle('abierta');
+    btnLeer.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    btnLeer.firstChild.textContent = abierto ? 'Ocultar el texto ' : 'Leer el texto ';
+  });
+
+  // Tema claro/oscuro: oscuro por defecto, eleccion recordada en el telefono
+  var btnTema = document.getElementById('btn-tema');
+  var metaTema = document.getElementById('meta-tema');
+  function aplicarTema(t, guardar){
+    document.documentElement.setAttribute('data-theme', t);
+    btnTema.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    btnTema.setAttribute('aria-label', t === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    if (metaTema) metaTema.setAttribute('content', t);
+    if (guardar) { try { localStorage.setItem('tema-jorge', t); } catch(e) {} }
+  }
+  btnTema.addEventListener('click', function(){
+    aplicarTema(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+  });
+  aplicarTema(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+  // Abrir en la vista indicada por el enlace (#frente-1, etc.)
+  var inicial = (location.hash || '').replace('#', '');
+  if (inicial && vistas.indexOf(inicial) !== -1) mostrar(inicial, false);
+})();
+</script>
+</body>
+</html>
