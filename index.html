@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark" id="meta-tema">
-<script>try{var t=localStorage.getItem("tema-jorge");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}
-try{var u=parseInt(localStorage.getItem("centro-jorge-desbloqueo"),10);var ahora=Date.now();if(u&&u<=ahora&&ahora-u<30*24*60*60*1000)document.documentElement.classList.add("desbloqueado");}catch(e){}</script>
+<script>try{var t=localStorage.getItem("tema-jorge");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="icon" href="data:,">
 <title>Tu centro de control, Pa</title>
 <style>
@@ -255,64 +254,10 @@ nav.inferior button{min-height:58px;border-radius:14px;display:flex;flex-directi
 nav.inferior button svg{width:25px;height:25px}
 nav.inferior button.activo{background:var(--card2);color:var(--amber)}
 
-/* Pantalla de clave: cubre todo hasta desbloquear (una vez cada 30 días) */
-html:not(.desbloqueado) body{overflow:hidden}
-html.desbloqueado #pantalla-clave{display:none}
-#pantalla-clave{position:fixed;inset:0;z-index:100;overflow-y:auto;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(120% 60% at 50% -10%,var(--glow) 0%,var(--bg2) 45%,var(--bg) 100%),var(--bg);
-  padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.clave-caja{width:min(420px,100%);text-align:center;padding:12px 0}
-.clave-sol{width:78px;height:78px;border-radius:50%;background:var(--amber-soft);border:1px solid var(--amber-line);
-  display:grid;place-items:center;margin:0 auto 18px;color:var(--amber)}
-.clave-sol svg{width:40px;height:40px}
-.clave-titulo{font-size:clamp(36px,9vw,46px);margin-bottom:8px}
-.clave-prompt{color:var(--muted);font-size:21px;margin:0 0 26px}
-.clave-puntos{display:flex;gap:16px;justify-content:center;margin-bottom:10px}
-.clave-puntos i{width:19px;height:19px;border-radius:50%;border:2px solid var(--muted);background:transparent;transition:background .15s ease,border-color .15s ease}
-.clave-puntos i.llena{background:var(--amber-fill);border-color:var(--amber-fill)}
-.clave-puntos.sacudir{animation:sacudida .45s ease}
-@keyframes sacudida{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
-.clave-error{min-height:30px;color:var(--rose);font-size:18px;font-weight:700;margin:0 0 18px}
-.clave-teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:340px;margin:0 auto}
-.clave-tecla{min-height:78px;border-radius:22px;background:var(--card);border:1px solid var(--line);
-  font-size:34px;font-weight:750;font-variant-numeric:tabular-nums;transition:background .12s ease,transform .12s ease}
-.clave-tecla:active{background:var(--amber-soft);border-color:var(--amber);transform:scale(.96)}
-.clave-tecla.borrar{font-size:18px;font-weight:800;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.clave-tecla.borrar svg{width:28px;height:28px}
-.clave-nota{color:var(--muted);font-size:16px;margin:26px 0 0}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
-<section id="pantalla-clave" role="dialog" aria-modal="true" aria-labelledby="clave-titulo">
-  <div class="clave-caja">
-    <div class="clave-sol" aria-hidden="true">
-      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
-    </div>
-    <h2 class="clave-titulo" id="clave-titulo">Hola, Pa</h2>
-    <p class="clave-prompt">Ingresá tu clave para entrar</p>
-    <div class="clave-puntos" id="clave-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="clave-error" id="clave-error" role="status" aria-live="polite"></p>
-    <div class="clave-teclado" role="group" aria-label="Teclado numérico">
-      <button class="clave-tecla" type="button" data-digito="1" aria-label="Uno">1</button>
-      <button class="clave-tecla" type="button" data-digito="2" aria-label="Dos">2</button>
-      <button class="clave-tecla" type="button" data-digito="3" aria-label="Tres">3</button>
-      <button class="clave-tecla" type="button" data-digito="4" aria-label="Cuatro">4</button>
-      <button class="clave-tecla" type="button" data-digito="5" aria-label="Cinco">5</button>
-      <button class="clave-tecla" type="button" data-digito="6" aria-label="Seis">6</button>
-      <button class="clave-tecla" type="button" data-digito="7" aria-label="Siete">7</button>
-      <button class="clave-tecla" type="button" data-digito="8" aria-label="Ocho">8</button>
-      <button class="clave-tecla" type="button" data-digito="9" aria-label="Nueve">9</button>
-      <span aria-hidden="true"></span>
-      <button class="clave-tecla" type="button" data-digito="0" aria-label="Cero">0</button>
-      <button class="clave-tecla borrar" type="button" id="clave-borrar" aria-label="Borrar el último número">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7Z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></svg>
-        Borrar
-      </button>
-    </div>
-    <p class="clave-nota">Te la vamos a pedir una vez por mes, para cuidar tu información.</p>
-  </div>
-</section>
 <button class="tema-toggle" id="btn-tema" aria-pressed="false" aria-label="Cambiar a tema claro">
   <svg class="ic sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
   <svg class="ic luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
@@ -945,7 +890,6 @@ html.desbloqueado #pantalla-clave{display:none}
   // Deslizar entre frentes (y desde el inicio hacia el frente 1)
   var x0 = null, y0 = null;
   document.addEventListener('touchstart', function(e){
-    if (!document.documentElement.classList.contains('desbloqueado')) { x0 = null; return; }
     if (e.target.closest('.tira')) { x0 = null; return; }
     var t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY;
   }, {passive:true});
@@ -1051,89 +995,6 @@ html.desbloqueado #pantalla-clave{display:none}
   // Abrir en la vista indicada por el enlace (#frente-1, etc.)
   var inicial = (location.hash || '').replace('#', '');
   if (inicial && vistas.indexOf(inicial) !== -1) mostrar(inicial, false);
-})();
-</script>
-<script>
-// Clave de acceso: se pide una vez cada 30 días por teléfono.
-// La clave no está escrita en la página: se compara una huella de lo ingresado.
-(function(){
-  var HUELLA = 3940856143;
-  var CLAVE_GUARDADA = 'centro-jorge-desbloqueo';
-  var pantalla = document.getElementById('pantalla-clave');
-  if (!pantalla) return;
-  if (document.documentElement.classList.contains('desbloqueado')) { pantalla.remove(); return; }
-
-  // Mientras está bloqueado, el contenido de atrás no se puede tocar ni recorrer
-  var fondo = [document.querySelector('main'), document.querySelector('nav.inferior'), document.getElementById('btn-tema')];
-  fondo.forEach(function(el){
-    if (el) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); }
-  });
-
-  var puntosCaja = document.getElementById('clave-puntos');
-  var puntos = puntosCaja.querySelectorAll('i');
-  var error = document.getElementById('clave-error');
-  var entrada = '';
-  var esperando = false;
-
-  function huella(s){
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619) >>> 0;
-    }
-    return h;
-  }
-  function pintar(){
-    puntos.forEach(function(p, i){ p.classList.toggle('llena', i < entrada.length); });
-  }
-  function desbloquear(){
-    try { localStorage.setItem(CLAVE_GUARDADA, String(Date.now())); } catch(e) {}
-    document.documentElement.classList.add('desbloqueado');
-    fondo.forEach(function(el){
-      if (el) { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
-    });
-    pantalla.remove();
-  }
-  function probar(){
-    if (huella(entrada) === HUELLA) {
-      error.textContent = '';
-      desbloquear();
-      return;
-    }
-    // Clave equivocada: sacudida suave, se borra y puede probar de nuevo, sin bloqueo
-    esperando = true;
-    error.textContent = 'No es esa clave. Probá de nuevo.';
-    puntosCaja.classList.remove('sacudir');
-    void puntosCaja.offsetWidth;
-    puntosCaja.classList.add('sacudir');
-    setTimeout(function(){
-      entrada = '';
-      pintar();
-      esperando = false;
-    }, 500);
-  }
-  function agregar(digito){
-    if (esperando || entrada.length >= 6) return;
-    if (entrada.length === 0) error.textContent = '';
-    entrada += digito;
-    pintar();
-    if (entrada.length === 6) setTimeout(probar, 180);
-  }
-  function borrar(){
-    if (esperando || entrada.length === 0) return;
-    entrada = entrada.slice(0, -1);
-    pintar();
-  }
-
-  pantalla.querySelectorAll('[data-digito]').forEach(function(b){
-    b.addEventListener('click', function(){ agregar(b.getAttribute('data-digito')); });
-  });
-  document.getElementById('clave-borrar').addEventListener('click', borrar);
-  document.addEventListener('keydown', function(e){
-    if (document.documentElement.classList.contains('desbloqueado')) return;
-    if (/^[0-9]$/.test(e.key)) agregar(e.key);
-    else if (e.key === 'Backspace') borrar();
-  });
 })();
 </script>
 </body>
