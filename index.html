@@ -6,15 +6,7 @@
 <meta name="color-scheme" content="dark" id="meta-tema">
 <script>try{var t=localStorage.getItem("tema-jorge");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="icon" href="data:,">
-<title>Plan de Vida</title>
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Plan de Vida">
-<meta name="theme-color" content="#0a1120">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-
+<title>Tu centro de control, Pa</title>
 <style>
 :root, :root[data-theme="dark"]{
   color-scheme:dark;
@@ -203,6 +195,55 @@ body,.panel,.mosaico,.dia-card,.audio-card,nav.inferior,.tema-toggle{transition:
 .subfrente-head h3{font-size:24px}
 .subfrente .contexto{margin-top:18px}
 
+
+/* Centro de control */
+.ejemplo{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);padding:3px 11px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.brief{border:1px solid var(--amber-line);border-radius:20px;overflow:hidden;margin-top:4px}
+.brief-head{background:linear-gradient(150deg,var(--hoy-a),var(--hoy-b));padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brief-head b{font-family:Georgia,serif;font-size:21px}
+.brief-head span{color:var(--muted);font-size:15px}
+.brief-row{display:flex;gap:14px;align-items:flex-start;padding:15px 20px;border-top:1px solid var(--line);background:var(--card2)}
+.brief-row .punto{flex:0 0 auto;width:14px;height:14px;border-radius:50%;margin-top:7px}
+.brief-row b{display:block;font-size:18px}
+.brief-row span{color:var(--muted);font-size:16px}
+.checks{display:grid;gap:10px;margin-top:6px}
+.check{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:60px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card2);font-size:18px;line-height:1.4}
+.check .caja{flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:2px solid var(--muted);display:grid;place-items:center;margin-top:1px;color:transparent;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.check .caja svg{width:20px;height:20px}
+.check.hecho .caja{background:var(--teal);border-color:var(--teal);color:#fff}
+.check.hecho .txt{color:var(--muted)}
+.check small{display:block;color:var(--muted);font-size:15px;text-decoration:none}
+.checks-nota{color:var(--muted);font-size:15px;margin-top:10px}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+@media(max-width:520px){.resp-grid{grid-template-columns:1fr}}
+.resp{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.resp b{display:block;font-size:19px}
+.resp span{color:var(--muted);font-size:16px}
+.reglas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+@media(max-width:520px){.reglas{grid-template-columns:1fr}}
+.regla{border-radius:16px;padding:16px 18px;border:1px solid var(--line);background:var(--card2)}
+.regla b{display:block;font-size:18px;margin-bottom:4px}
+.regla span{color:var(--muted);font-size:16px}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.semana .d{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center}
+.semana .d b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.semana .d span{color:var(--muted);font-size:12.5px;line-height:1.3;display:block;margin-top:4px;overflow-wrap:break-word}
+.semana .d.activo{border-color:var(--rose);background:var(--rose-bg)}
+.semana .d.activo span{color:var(--ink)}
+.inventario{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+@media(max-width:520px){.inventario{grid-template-columns:1fr}}
+.inv{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.inv b{display:block;font-size:34px;line-height:1.1;color:var(--green)}
+.inv span{color:var(--muted);font-size:16px}
+.rapida{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:6px}
+@media(max-width:640px){.rapida{grid-template-columns:1fr}}
+.rapida .r{background:var(--card2);border:1px dashed var(--line);border-radius:16px;padding:18px}
+.rapida .r b{display:block;font-size:19px;margin-bottom:5px}
+.rapida .r span{color:var(--muted);font-size:16px}
+.privado{border:1px dashed var(--sky);border-radius:18px;padding:20px;background:var(--sky-bg);margin-top:6px}
+.privado p{margin:0;color:var(--muted)}
+.privado p strong{color:var(--ink)}
+
 footer{color:var(--muted);font-size:17px;padding:10px 6px 0;text-align:center}
 footer strong{color:var(--ink)}
 
@@ -225,8 +266,8 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
 <!-- ================= INICIO ================= -->
 <section class="view activa" id="vista-inicio" aria-label="Inicio">
   <p class="saludo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg> Hola, Pa. Buenos días.</p>
-  <h1>Nuestro plan, 17 al 22 de diciembre</h1>
-  <p class="lead">Seis frentes de trabajo, paso a paso y sin apuro, hasta el martes 22, cuando vuelvas a casa. <strong>Hoy es sábado 19:</strong> estos días charlamos mucho y bien, y ahora viene la parte linda: ponerlo en marcha, a tu ritmo. Tocá una tarjeta para entrar a cada tema, y deslizá para moverte entre ellos.</p>
+  <h1>Tu centro de control</h1>
+  <p class="lead">Pa, esta página está creciendo con vos. Así va a ir quedando tu centro de control: <strong>dónde estás en cada tema, qué sigue y la información que necesitás a mano</strong>, todo en un solo lugar. Adriana lo va a mantener actualizado para vos. <strong>Hoy es sábado 19 de diciembre</strong> y seguimos con nuestros seis frentes, paso a paso y sin apuro, hasta el martes 22.</p>
 
   <div class="audio-card">
     <div class="audio-top">
@@ -252,6 +293,21 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <p>Después vamos a probar el grabador en tu teléfono, paso a paso: una llamada, una conversación en familia y una nota de voz caminando. La idea es que lo sientas simple y tuyo. También vamos a cuidar tu memoria de ChatGPT: copiar lo importante y pedir la copia completa, para que nada de lo que ya construiste se pierda. Y si queda energía, hacemos nuestra primera charla grabada, cortita, para empezar a armar tu memoria.</p>
       <p>Pa, no tenés que preparar nada. Solo conversar, probar y decirnos qué te gusta y qué no. Nosotros armamos el resto. Hoy empezamos, y lo hacemos juntos.</p>
     </div>
+  </div>
+
+  <div class="panel">
+    <h2>Tu mañana con Adriana <span class="ejemplo">Ejemplo</span></h2>
+    <p class="sub">Así se va a ver tu resumen de cada mañana: una sola página, con lo importante del día. Esto es una muestra de la estructura; los datos reales los va a cargar Adriana cuando esté en marcha.</p>
+    <div class="brief">
+      <div class="brief-head"><b>Buenos días, Pa</b><span>Resumen de la mañana · ejemplo</span></div>
+      <div class="brief-row"><span class="punto" style="background:var(--coral)"></span><div><b>Ventas</b><span>Cómo vienen las ventas de ayer y de la semana.</span></div></div>
+      <div class="brief-row"><span class="punto" style="background:var(--amber-fill)"></span><div><b>Cobranzas: quién debe</b><span>Quiénes tienen pagos pendientes, para seguirlos sin que se escape ninguno.</span></div></div>
+      <div class="brief-row"><span class="punto" style="background:var(--rose)"></span><div><b>Reclamos conflictivos</b><span>Los pocos casos que necesitan tu mirada, y nada más.</span></div></div>
+      <div class="brief-row"><span class="punto" style="background:var(--green)"></span><div><b>Mar de las Pampas</b><span>Alquileres y novedades de la venta.</span></div></div>
+      <div class="brief-row"><span class="punto" style="background:var(--sky)"></span><div><b>La clínica</b><span>Cómo viene el día en la clínica, en dos líneas.</span></div></div>
+      <div class="brief-row"><span class="punto" style="background:var(--violet)"></span><div><b>Reuniones de hoy</b><span>Qué tenés hoy, a qué hora y con quién.</span></div></div>
+    </div>
+    <p class="sub" style="margin:14px 0 0">Lo chico lo resuelve Adriana sola. Lo importante te lo pregunta siempre, como vos pediste.</p>
   </div>
 
   <div class="panel">
@@ -400,15 +456,25 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   </div>
 
   <div class="panel">
-    <h2>Resumen de hoy</h2>
-    <p>Pa, estos días charlamos mucho y bien. Ya sabemos cómo querés que te ayude tu asistente, qué es lo que más te importa cuidar, y por dónde empezar. Ahora viene la parte linda: ponerlo en marcha, paso a paso, a tu ritmo.</p>
-    <p class="label">Próximos pasos que vas a ver</p>
-    <ol class="q">
-      <li>Rescatamos tu historial de ChatGPT y Adriana empieza a conocerte.</li>
-      <li>Agendamos tus estudios de salud.</li>
-      <li>Definimos con Agustina qué va decidiendo ella.</li>
-      <li>Salimos a vender Mar de las Pampas.</li>
-    </ol>
+    <h2>Para seguir</h2>
+    <p class="sub">Lo próximo en cada frente, en una sola lista. Tocá un ítem para marcarlo cuando esté hecho: queda guardado en tu teléfono.</p>
+    <div class="checks">
+      <button class="check" data-check="seguir-chatgpt" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Adriana empieza a conocerte<small>La copia de tu ChatGPT ya está pedida; cuando llegue, la cargamos juntos.</small></span></button>
+      <button class="check" data-check="seguir-estudios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Agendar tus estudios de salud<small>Domingo 20, con tu médico nuevo, y repetir los controles que tocan.</small></span></button>
+      <button class="check" data-check="seguir-agustina" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Definir con Agustina qué va decidiendo ella<small>Para que las empresas dejen de depender solo de vos.</small></span></button>
+      <button class="check" data-check="seguir-pampas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Salir a vender Mar de las Pampas<small>Cerrar la charla con los socios y publicar con precios claros.</small></span></button>
+    </div>
+    <p class="checks-nota">Esta lista va a ir creciendo y tachándose sola a medida que Adriana trabaje para vos.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Información rápida</h2>
+    <p class="sub">Lo que más seguido vas a necesitar, a un toque de distancia. Lo completamos juntos, a tu ritmo: acá no va nada que vos no apruebes.</p>
+    <div class="rapida">
+      <div class="r"><b>Contactos clave</b><span>Tu equipo, tus médicos y tu familia, con los nombres bien escritos. <em>A completar con vos.</em></span></div>
+      <div class="r"><b>Documentos</b><span>Tus papeles importantes, ordenados y fáciles de encontrar. <em>A completar con vos.</em></span></div>
+      <div class="r"><b>Fechas importantes</b><span>Cumpleaños, vencimientos y turnos que no se pueden pasar. <em>A completar con vos.</em></span></div>
+    </div>
   </div>
 </section>
 
@@ -428,9 +494,28 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <p>Ya tiene nombre y trabajo: que no se te escape nada del mail ni de WhatsApp, y cada mañana una sola página con lo importante del día. Vos pusiste las reglas: lo chico lo resuelve sola, lo importante te lo pregunta siempre.</p>
     <p class="label">Próximo paso</p>
     <ul class="plain">
-      <li><strong>Hoy sábado 19, a la tarde:</strong> rescatar todo lo que ya cargaste en tu ChatGPT para que Adriana arranque sabiendo de vos, y probarla juntos, sin apuro.</li>
+      <li><strong>Hoy sábado 19, a la tarde:</strong> la copia completa de tu ChatGPT ya está pedida y estamos esperando que llegue; mientras tanto, probamos a Adriana juntos, sin apuro.</li>
       <li>Después la probás a tu ritmo y ajustamos lo que no te guste.</li>
     </ul>
+    <p class="label">El trabajo de Adriana</p>
+    <ul class="plain">
+      <li>Que no se te escape nada de lo que llega por mail y por WhatsApp.</li>
+      <li>Cada mañana, una sola página con lo importante: ventas, cobranzas y quién debe, los reclamos conflictivos, Mar de las Pampas, la clínica y tus reuniones del día.</li>
+      <li>Seguir la clínica día a día y ayudar a vender Mar de las Pampas.</li>
+      <li>Organizar tus reuniones y tus viajes, y preguntarte lo mínimo indispensable, pero preguntarte.</li>
+    </ul>
+    <p class="label">Tus reglas</p>
+    <div class="reglas">
+      <div class="regla"><b>Lo chico, sola</b><span>Las cosas menores y coherentes las resuelve sin molestarte: un llamado por un pago, pedir presupuestos, arreglos chicos.</span></div>
+      <div class="regla"><b>Lo importante, te pregunta</b><span>Todo lo mediano o importante pasa por vos. Y nunca envía nada en tu nombre sin que apruebes el texto exacto.</span></div>
+    </div>
+    <p class="label">Para ponerla en marcha</p>
+    <div class="checks">
+      <button class="check" data-check="adriana-copia" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Copia de tu ChatGPT pedida<small>Hecho: estamos esperando que llegue para cargarla.</small></span></button>
+      <button class="check" data-check="adriana-memorias" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Pasarle lo que ya sabe de vos<small>Para que arranque conociéndote, sin empezar de cero.</small></span></button>
+      <button class="check" data-check="adriana-limites" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Definir qué no ve nunca<small>Vos ponés los límites, antes de conectar nada.</small></span></button>
+      <button class="check" data-check="adriana-nombres" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Anotar bien los nombres de tu equipo<small>Mirándolos juntos en tu teléfono, sin apuro.</small></span></button>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Tocá el grupo para abrirlo. Son para responder hablando, sin apuro y sin respuestas correctas.</p>
     <details class="grupo">
@@ -473,6 +558,28 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <li><strong>Domingo 20:</strong> agendar la ronda de estudios con tu médico nuevo y repetir los controles que tocan.</li>
       <li>De ahí sale todo ordenado, con fechas claras, para que no tengas que acordarte de todo.</li>
     </ul>
+    <p class="label">Tu rutina semanal</p>
+    <div class="semana" role="img" aria-label="Gimnasio lunes, miércoles y viernes de 8 a 9 de la mañana">
+      <div class="d activo"><b>Lun</b><span>Gimnasio 8 a 9</span></div>
+      <div class="d"><b>Mar</b><span>—</span></div>
+      <div class="d activo"><b>Mié</b><span>Gimnasio 8 a 9</span></div>
+      <div class="d"><b>Jue</b><span>—</span></div>
+      <div class="d activo"><b>Vie</b><span>Gimnasio 8 a 9</span></div>
+      <div class="d"><b>Sáb</b><span>—</span></div>
+      <div class="d"><b>Dom</b><span>—</span></div>
+    </div>
+    <p class="label">Turnos y estudios por agendar</p>
+    <div class="checks">
+      <button class="check" data-check="salud-estudios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Ronda de estudios con tu médico nuevo<small>Agendarla el domingo 20, con fechas claras.</small></span></button>
+      <button class="check" data-check="salud-controles" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Repetir los controles que tocan<small>Adriana va a cuidar los vencimientos para que ninguno quede colgado.</small></span></button>
+      <button class="check" data-check="salud-turnos" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cargar tus turnos y seguimientos<small>Para que te lleguen en tu resumen de la mañana.</small></span></button>
+    </div>
+    <p class="label">Tus remedios</p>
+    <p>Acá va a ir tu lista completa, ordenada por momento del día, para que nunca tengas que acordarte de memoria. <strong>La lista exacta la confirmamos juntos con las cajas</strong>, así queda perfecta.</p>
+    <div class="checks">
+      <button class="check" data-check="remedios-lista" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Lista de remedios a confirmar con las cajas<small>La revisamos juntos y la dejamos exacta.</small></span></button>
+      <button class="check" data-check="remedios-suplementos" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Suplementos: vitamina D, zinc, B12 y magnesio<small>Ya están anotados; Adriana te los va a recordar.</small></span></button>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Una conversación tranquila, sin papeles. Tocá el grupo para abrirlo.</p>
     <details class="grupo">
@@ -542,6 +649,27 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       </ul>
     </div>
 
+    <p class="label">Quién se encarga de qué</p>
+    <div class="resp-grid">
+      <div class="resp"><b>Agustina</b><span>Gerencia general: va tomando las decisiones del día a día, paso a paso.</span></div>
+      <div class="resp"><b>Antonella</b><span>Su rol lo definimos con vos, para que quede claro para todos.</span></div>
+      <div class="resp"><b>Nahuel y Andrés</b><span>Tesorería: bancos, sueldos y pagos.</span></div>
+      <div class="resp"><b>Claudio</b><span>Todo lo que necesita la oficina pasa por él.</span></div>
+      <div class="resp"><b>Miriam</b><span>Tu casa, como hace tantos años.</span></div>
+      <div class="resp"><b>Adriana</b><span>Tu resumen de cada mañana y el seguimiento de ventas y cobranzas.</span></div>
+    </div>
+    <p class="label">El ritmo de la semana</p>
+    <ul class="plain">
+      <li><strong>Reunión semanal con los jefes</strong>, con los temas enviados el día anterior, para que llegues con todo claro.</li>
+      <li>Cada mañana, tu resumen de una página antes de empezar el día.</li>
+    </ul>
+    <p class="label">Para ordenar</p>
+    <div class="checks">
+      <button class="check" data-check="emp-clientes" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Lista completa de tus clientes más grandes<small>Y quién atiende a cada uno si vos no estás.</small></span></button>
+      <button class="check" data-check="emp-bancos" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Ordenar los bancos<small>Pasar de muchas cuentas a una o dos, con un responsable y una fecha.</small></span></button>
+      <button class="check" data-check="emp-cobranzas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cobranzas al día<small>Que Adriana siga quién debe, para que no se escape ninguno.</small></span></button>
+      <button class="check" data-check="emp-decisiones" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Qué decide Agustina y qué seguís decidiendo vos<small>Claro y por escrito, para tu tranquilidad y la de ella.</small></span></button>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Tocá el grupo para abrirlo. Sin apuro: queremos tu manera de verlo.</p>
     <details class="grupo">
@@ -584,6 +712,18 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <li><strong>Lunes 21:</strong> cerrar la charla con los socios y salir a vender con precios claros.</li>
       <li>Adriana va a seguir los alquileres y las ventas para que no se te escape nada.</li>
     </ul>
+    <p class="label">Lo que hay para vender y alquilar</p>
+    <div class="inventario">
+      <div class="inv"><b>8</b><span>departamentos en venta: 4 amoblados y 4 nuevos, a estrenar</span></div>
+      <div class="inv"><b>1</b><span>terreno al lado, también en venta</span></div>
+      <div class="inv"><b>Alquileres</b><span>seguimiento cercano, en tu resumen de la mañana</span></div>
+    </div>
+    <p class="label">Para salir a vender</p>
+    <div class="checks">
+      <button class="check" data-check="pampas-socios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cerrar la charla con los socios<small>Que cada uno ponga su parte de la refacción.</small></span></button>
+      <button class="check" data-check="pampas-precios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Precios claros para cada departamento y el terreno<small>Definidos por vos, antes de publicar.</small></span></button>
+      <button class="check" data-check="pampas-ofertas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Quién puede aceptar una oferta<small>Para responder rápido cuando aparezca un interesado.</small></span></button>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Tocá el grupo para abrirlo.</p>
     <details class="grupo">
@@ -624,6 +764,10 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <ul class="plain">
       <li>Cuando vos digas, lo miramos juntos. Sin apuro y en privado.</li>
     </ul>
+    <p class="label">Cómo va a verse acá</p>
+    <div class="privado">
+      <p><strong>Tu panorama, en privado.</strong> Cuando vos lo decidas, acá vas a poder ver en una sola mirada si lo que tenés te alcanza para vivir como querés los próximos 10 o 20 años. Sin apuro, sin mostrar nada que no quieras mostrar, y a tu ritmo.</p>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Solo cuando tengas ganas. Tocá el grupo para abrirlo.</p>
     <details class="grupo">
@@ -664,6 +808,18 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <ul class="plain">
       <li><strong>Lunes 21 y martes 22:</strong> armar tu semana ideal y ver qué se puede empezar ya.</li>
     </ul>
+    <p class="label">Tu semana ideal, en construcción</p>
+    <div class="resp-grid">
+      <div class="resp"><b>Viajar acompañado</b><span>Los viajes que te gustaría hacer, y con quién.</span></div>
+      <div class="resp"><b>Volver a navegar</b><span>Con alguien que te acompañe, para disfrutarlo tranquilo.</span></div>
+      <div class="resp"><b>Probar pintar</b><span>Un profesor y un horario fijo, si te dan ganas.</span></div>
+      <div class="resp"><b>Caminar y andar en bici</b><span>Y teatro de vez en cuando, como te gusta.</span></div>
+    </div>
+    <p class="label">Primeros pasos</p>
+    <div class="checks">
+      <button class="check" data-check="diez-semana" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Armar tu semana ideal<small>Lunes 21 y martes 22, charlando sin apuro.</small></span></button>
+      <button class="check" data-check="diez-empezar" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Elegir qué se empieza ya<small>Una sola cosa primero: la que más ganas te dé.</small></span></button>
+    </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Preguntas para pensar en voz alta, sin apuro. Tocá el grupo para abrirlo.</p>
     <details class="grupo">
@@ -689,7 +845,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
 
 <footer>
   <p><strong>Cómo funciona todo esto.</strong> Cada conversación que grabemos esta semana se transcribe y alimenta tu sistema de memoria personal, el mismo que va a usar tu asistente. Así, lo que hablemos acá no se pierde: queda ordenado, en español, en tu propio Google Drive.</p>
-  <p>Vos decidís qué se guarda y qué no. Esta página la arma y la actualiza cada día tu equipo de asistentes de inteligencia artificial, con el avance, el resumen de la mañana y el audio nuevo. Descansá, Pa: hoy ponemos en marcha a Adriana, paso a paso y a tu ritmo.</p>
+  <p>Vos decidís qué se guarda y qué no. Este centro de control va a crecer de a poco: primero lo que ves hoy, y después, con Adriana en marcha, tu resumen de cada mañana y todo actualizado para vos. Descansá, Pa: lo hacemos paso a paso y a tu ritmo.</p>
 </footer>
 </main>
 
@@ -814,6 +970,25 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     aplicarTema(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
   });
   aplicarTema(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+  // Listas para tocar: se marcan y quedan guardadas en el telefono
+  var CLAVE_CHECKS = 'centro-jorge-checks';
+  var guardados = {};
+  try { guardados = JSON.parse(localStorage.getItem(CLAVE_CHECKS) || '{}') || {}; } catch(e) { guardados = {}; }
+  document.querySelectorAll('.check[data-check]').forEach(function(el){
+    var id = el.getAttribute('data-check');
+    function pintar(){
+      var hecho = !!guardados[id];
+      el.classList.toggle('hecho', hecho);
+      el.setAttribute('aria-pressed', hecho ? 'true' : 'false');
+    }
+    pintar();
+    el.addEventListener('click', function(){
+      guardados[id] = !guardados[id];
+      try { localStorage.setItem(CLAVE_CHECKS, JSON.stringify(guardados)); } catch(e) {}
+      pintar();
+    });
+  });
 
   // Abrir en la vista indicada por el enlace (#frente-1, etc.)
   var inicial = (location.hash || '').replace('#', '');
