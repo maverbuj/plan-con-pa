@@ -253,11 +253,19 @@ footer strong{color:var(--ink)}
 
 nav.inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-nav.inferior .fila{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-nav.inferior button{min-height:58px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:750;padding:0 1px}
+nav.inferior .fila{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+nav.inferior button{min-height:58px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10px;font-weight:750;padding:0 1px}
 nav.inferior button svg{width:25px;height:25px}
 nav.inferior button.activo{background:var(--card2);color:var(--amber)}
 
+.vuelo-card{background:linear-gradient(150deg,var(--hoy-a),var(--hoy-b));border:1px solid var(--amber-line);border-radius:20px;padding:20px;margin-top:6px}
+.vuelo-card .hora{font-size:34px;font-weight:800;line-height:1.1}
+.timeline{display:grid;gap:0;margin-top:8px}
+.timeline .t{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.timeline .t:first-child{border-top:0}
+.timeline .t b{flex:0 0 86px;font-variant-numeric:tabular-nums}
+.timeline .t span{color:var(--muted)}
+.timeline .t span strong{color:var(--ink)}
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -273,7 +281,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
 <section class="view activa" id="vista-inicio" aria-label="Inicio">
   <p class="saludo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg> Hola, Pa. Buenos días.</p>
   <h1>Tu centro de control</h1>
-  <p class="lead">Pa, esta página está creciendo con vos. Así va a ir quedando tu centro de control: <strong>dónde estás en cada tema, qué sigue y la información que necesitás a mano</strong>, todo en un solo lugar. Adriana lo va a mantener actualizado para vos. <strong>Hoy es lunes 21 de diciembre</strong>: hoy nos toca Mar de las Pampas, tus inversiones y tus próximos diez años, paso a paso y sin apuro. Mañana martes 22 cerramos y volás a casa.</p>
+  <p class="lead">Hoy es martes 22 de diciembre: hoy cerramos con calma antes de tu vuelo. Todo sigue funcionando cuando vuelvas a casa.</p>
 
   <div class="audio-card">
     <div class="audio-top">
@@ -282,7 +290,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       </button>
       <div>
         <h2>Resumen de hoy</h2>
-        <p class="sub">Lunes 21 de diciembre · tocá el botón y escuchalo con calma, Pa. Cada mañana te va a llegar un mensaje de buenos días con el audio del día, como este.</p>
+        <p class="sub">Martes 22 de diciembre · tocá el botón y escuchalo con calma, Pa. Cada mañana te va a llegar un mensaje de buenos días con el audio del día, como este.</p>
       </div>
     </div>
     <div class="audio-bar" aria-hidden="true"><i id="audio-progreso"></i></div>
@@ -293,10 +301,10 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div class="transcript" id="texto-audio">
-      <p>Hola, Pa. Buenos días. Hoy es lunes 21 de diciembre, y ayer Adriana dio su primer paso sola: te preparó tu resumen de la mañana, con lo importante del día, claro y corto, como vos pediste.</p>
-      <p>También dejamos tu teléfono ordenado: Adriana quedó funcionando con tus temas separados, tus grabaciones se van a procesar solas, y sacamos lo que no necesitabas. Ya no es una idea, Pa: está andando, y cada día va a andar mejor.</p>
-      <p>En total vamos en un cuarenta y cinco por ciento. Hoy nos toca, con calma, Mar de las Pampas, tus inversiones y tus próximos diez años: cómo querés vivir, qué querés vender y qué querés disfrutar. Vos no tenés que preparar nada. Solo conversar.</p>
-      <p>Mañana cerramos tranquilos antes de tu vuelo, y todo esto sigue funcionando cuando vuelvas a casa. Lo chico lo resuelve Adriana sola, lo importante te lo pregunta siempre. Hoy damos el paso que sigue, juntos y a tu ritmo.</p>
+      <p>Hola, Pa. Buenos días. Hoy es martes 22 de diciembre, el último día de esta semana juntos, y cerramos con calma.</p>
+      <p>Ya está todo en marcha: AdrIAna quedó funcionando en tu teléfono, con tus temas ordenados y tu resumen de cada mañana. Repasamos tu salud, tus empresas, Mar de las Pampas, tus inversiones y tus próximos diez años. En total llegamos a un noventa por ciento, y lo que falta sigue avanzando con tu equipo cuando vuelvas.</p>
+      <p>Hoy te llevo impresos dos documentos para que leas tranquilo en el vuelo: tu informe de vida, con todo lo que conversamos, y el informe del caso Carranza. Ahí está todo, claro y ordenado, para que lo mires a tu ritmo.</p>
+      <p>Esta tarde volás a Lisboa y seguís a Barcelona. Y quedate tranquilo: todo esto sigue funcionando cuando estés en casa. Lo chico lo resuelve AdrIAna sola, lo importante te lo pregunta siempre. Gracias por esta semana, Pa. Buen viaje.</p>
     </div>
   </div>
 
@@ -307,7 +315,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       </button>
       <div>
         <h2>Resumen de ayer</h2>
-        <p class="sub">Domingo 20 de diciembre · para volver a escucharlo cuando quieras.</p>
+        <p class="sub">Lunes 21 de diciembre · para volver a escucharlo cuando quieras.</p>
       </div>
     </div>
     <div class="audio-bar" aria-hidden="true"><i id="audio-progreso-ayer"></i></div>
@@ -318,11 +326,10 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div class="transcript" id="texto-audio-ayer">
-      <p>Hola, Pa. Buenos días. Hoy es domingo 20 de diciembre, y ayer dimos el paso más grande de la semana.</p>
-      <p>Adriana ya está en tu teléfono, con tus reglas y con tu historia cargada, para que arranque conociéndote y no desde cero. Ya la probamos juntos, ya tiene sus chats separados por cada tema, y ya está preparando tu resumen de cada mañana: una sola página, clara y corta, con lo importante del día. También va a prepararte algo lindo para leer y escuchar, tranquilo y sin alarmismo.</p>
-      <p>En total vamos en un treinta y cinco por ciento. Adriana es el frente que más avanzó. Hoy nos toca, con calma, tu salud y tus empresas: dejar los próximos pasos claros, con fechas y responsables, para que nada quede colgado cuando vuelvas a casa. Vos no tenés que preparar nada. Solo conversar y decirnos qué te gusta y qué no.</p>
-      <p>Mañana seguimos con Mar de las Pampas, tus inversiones y tus próximos diez años. Y el martes cerramos con calma antes de tu vuelo.</p>
-      <p>Pa, esto ya no es una idea: está funcionando. Lo chico lo resuelve Adriana sola, lo importante te lo pregunta siempre, como vos pediste. Hoy damos el paso que sigue, juntos y a tu ritmo.</p>
+      <p>Hola, Pa. Buenos días. Hoy es lunes 21 de diciembre, y ayer Adriana dio su primer paso sola: te preparó tu resumen de la mañana, con lo importante del día, claro y corto, como vos pediste.</p>
+      <p>También dejamos tu teléfono ordenado: Adriana quedó funcionando con tus temas separados, tus grabaciones se van a procesar solas, y sacamos lo que no necesitabas. Ya no es una idea, Pa: está andando, y cada día va a andar mejor.</p>
+      <p>En total vamos en un cuarenta y cinco por ciento. Hoy nos toca, con calma, Mar de las Pampas, tus inversiones y tus próximos diez años: cómo querés vivir, qué querés vender y qué querés disfrutar. Vos no tenés que preparar nada. Solo conversar.</p>
+      <p>Mañana cerramos tranquilos antes de tu vuelo, y todo esto sigue funcionando cuando vuelvas a casa. Lo chico lo resuelve Adriana sola, lo importante te lo pregunta siempre. Hoy damos el paso que sigue, juntos y a tu ritmo.</p>
     </div>
   </div>
 
@@ -343,21 +350,21 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   </div>
 
   <div class="panel">
-    <h2>Cómo vamos</h2>
-    <p class="sub">Ayer Adriana preparó su primer resumen de la mañana y tu teléfono quedó ordenado y funcionando. Hoy seguimos con Mar de las Pampas, tus inversiones y tus próximos diez años.</p>
+    <h2>Cómo vamos: los seis temas, conversados</h2>
+    <p class="sub">Cubrimos todo lo que vinimos a conversar. Hoy queda cerrar las preguntas críticas, entregarte los papeles impresos y llegar tranquilos al aeropuerto.</p>
     <div class="resumen-grid">
-      <div class="anillo" role="img" aria-label="Avance general: 45 por ciento">
+      <div class="anillo" role="img" aria-label="Avance general: 90 por ciento">
         <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
           <circle cx="66" cy="66" r="54" fill="none" style="stroke:var(--track)" stroke-width="14"/>
-          <circle cx="66" cy="66" r="54" fill="none" style="stroke:var(--amber-fill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="152.7 339.3"/>
+          <circle cx="66" cy="66" r="54" fill="none" style="stroke:var(--amber-fill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="305.4 339.3"/>
         </svg>
-        <div class="centro"><div><div class="pct">45%</div><div class="rot">avance general</div></div></div>
+        <div class="centro"><div><div class="pct">90%</div><div class="rot">avance general</div></div></div>
       </div>
       <div class="stats">
-        <div class="stat"><b>Día 5 de 6</b><span>lunes 21, en marcha</span></div>
+        <div class="stat"><b>Día 6 de 6</b><span>martes 22, día de cierre</span></div>
         <div class="stat"><b>6 frentes</b><span>uno por tema, tocá y entrá</span></div>
-        <div class="stat"><b>Hoy lunes</b><span>Mar de las Pampas, inversiones y 10 años</span></div>
-        <div class="stat"><b>Martes 22</b><span>cierre y vuelo a casa</span></div>
+        <div class="stat"><b>Hoy martes</b><span>cierre, salidas cortas y vuelo</span></div>
+        <div class="stat"><b>Vuelo 17:25</b><span>TAP TP232, Dulles a Lisboa</span></div>
       </div>
     </div>
 
@@ -365,46 +372,46 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <div class="barras">
       <button class="barra-fila" data-ir="frente-1" style="color:var(--teal)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">1 · Tu asistente Adriana</span><span class="pista"><i style="width:85%;background:var(--teal)"></i></span></span>
-        <span class="valor">85%</span>
+        <span><span class="nombre" style="color:var(--ink)">1 · Tu asistente Adriana</span><span class="pista"><i style="width:95%;background:var(--teal)"></i></span></span>
+        <span class="valor">95%</span>
       </button>
       <button class="barra-fila" data-ir="frente-2" style="color:var(--rose)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">2 · Tu salud</span><span class="pista"><i style="width:35%;background:var(--rose)"></i></span></span>
-        <span class="valor">35%</span>
+        <span><span class="nombre" style="color:var(--ink)">2 · Tu salud</span><span class="pista"><i style="width:60%;background:var(--rose)"></i></span></span>
+        <span class="valor">60%</span>
       </button>
       <button class="barra-fila" data-ir="frente-3" style="color:var(--coral)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">3 · Tus empresas</span><span class="pista"><i style="width:45%;background:var(--coral)"></i></span></span>
-        <span class="valor">45%</span>
+        <span><span class="nombre" style="color:var(--ink)">3 · Tus empresas</span><span class="pista"><i style="width:70%;background:var(--coral)"></i></span></span>
+        <span class="valor">70%</span>
       </button>
       <button class="barra-fila" data-ir="frente-4" style="color:var(--green)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">4 · Mar de las Pampas</span><span class="pista"><i style="width:30%;background:var(--green)"></i></span></span>
-        <span class="valor">30%</span>
+        <span><span class="nombre" style="color:var(--ink)">4 · Mar de las Pampas</span><span class="pista"><i style="width:60%;background:var(--green)"></i></span></span>
+        <span class="valor">60%</span>
       </button>
       <button class="barra-fila" data-ir="frente-5" style="color:var(--sky)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">5 · Tus inversiones</span><span class="pista"><i style="width:15%;background:var(--sky)"></i></span></span>
-        <span class="valor">15%</span>
+        <span><span class="nombre" style="color:var(--ink)">5 · Tus inversiones</span><span class="pista"><i style="width:50%;background:var(--sky)"></i></span></span>
+        <span class="valor">50%</span>
       </button>
       <button class="barra-fila" data-ir="frente-6" style="color:var(--violet)">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>
-        <span><span class="nombre" style="color:var(--ink)">6 · Tus próximos 10 años</span><span class="pista"><i style="width:20%;background:var(--violet)"></i></span></span>
-        <span class="valor">20%</span>
+        <span><span class="nombre" style="color:var(--ink)">6 · Tus próximos 10 años</span><span class="pista"><i style="width:60%;background:var(--violet)"></i></span></span>
+        <span class="valor">60%</span>
       </button>
     </div>
 
     <p class="label" style="margin-top:26px">Avance por día</p>
-    <div class="dias-chart" role="img" aria-label="Avance por día: jueves 17, 8 por ciento; viernes 18, 10 por ciento; sábado 19, 25 por ciento; domingo 20, 35 por ciento; lunes 21, hoy, 45 por ciento; martes 22, vuelo.">
+    <div class="dias-chart" role="img" aria-label="Avance por día: jueves 17, 8 por ciento; viernes 18, 10 por ciento; sábado 19, 25 por ciento; domingo 20, 35 por ciento; lunes 21, 70 por ciento; martes 22, hoy, 90 por ciento.">
       <div class="dia-col"><span class="pct-dia">8%</span><div class="columna"><div class="relleno" style="height:8%"></div></div><span class="num-dia">17</span><span class="rot-dia">jue · Hecho</span></div>
       <div class="dia-col"><span class="pct-dia">10%</span><div class="columna"><div class="relleno" style="height:10%"></div></div><span class="num-dia">18</span><span class="rot-dia">vie · Hecho</span></div>
       <div class="dia-col"><span class="pct-dia">25%</span><div class="columna"><div class="relleno" style="height:25%"></div></div><span class="num-dia">19</span><span class="rot-dia">sáb · Hecho</span></div>
       <div class="dia-col"><span class="pct-dia">35%</span><div class="columna"><div class="relleno" style="height:35%"></div></div><span class="num-dia">20</span><span class="rot-dia">dom · Hecho</span></div>
-      <div class="dia-col hoy"><span class="pct-dia">45%</span><div class="columna"><div class="relleno" style="height:45%"></div></div><span class="num-dia">21</span><span class="rot-dia">lun · hoy</span></div>
-      <div class="dia-col"><span class="pct-dia"></span><div class="columna"></div><span class="num-dia">22</span><span class="rot-dia">mar · vuelo</span></div>
+      <div class="dia-col"><span class="pct-dia">70%</span><div class="columna"><div class="relleno" style="height:70%"></div></div><span class="num-dia">21</span><span class="rot-dia">lun · Hecho</span></div>
+      <div class="dia-col hoy"><span class="pct-dia">90%</span><div class="columna"><div class="relleno" style="height:90%"></div></div><span class="num-dia">22</span><span class="rot-dia">mar · hoy</span></div>
     </div>
-    <p class="sub" style="margin:12px 0 0">Cada mañana se suma el avance del día anterior. Mirá cómo crece la semana.</p>
+    <p class="sub" style="margin:12px 0 0">Los seis temas ya se conversaron. El 10% que falta son las preguntas críticas y los pendientes de hoy, que se cierran antes del vuelo.</p>
   </div>
 
   <div class="panel">
@@ -435,21 +442,61 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
         <p>Adriana preparó su primer resumen de la mañana y dejamos tu teléfono ordenado, con tus grabaciones en marcha.</p>
         <span class="estado">Hecho</span>
       </article>
-      <article class="dia-card hoy">
-        <span class="cuando">Lunes 21 · hoy</span>
-        <h3>Mar de las Pampas y más</h3>
-        <p>Mar de las Pampas, inversiones y tus próximos 10 años.</p>
-        <span class="estado ahora">Estamos acá</span>
-      </article>
       <article class="dia-card">
-        <span class="cuando">Martes 22</span>
+        <span class="cuando">Lunes 21</span>
+        <h3>Mar de las Pampas y más</h3>
+        <p>Mar de las Pampas, inversiones y tus próximos 10 años: conversados.</p>
+        <span class="estado">Hecho</span>
+      </article>
+      <article class="dia-card hoy">
+        <span class="cuando">Martes 22 · hoy</span>
         <h3>Cierre y vuelo</h3>
-        <p>Cerramos con calma, repasamos lo logrado y volás de vuelta a casa.</p>
-        <span class="estado pendiente">Por venir</span>
+        <p>Preguntas críticas, entregas, Trader Joe's y Best Buy, y salida a Dulles a las 14:30 para el vuelo de las 17:25.</p>
+        <span class="estado ahora">Estamos acá</span>
       </article>
     </div>
     <div class="puntos" id="puntos-dias" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="desliza">Deslizá para ver los demás días →</p>
+  </div>
+
+
+  <div class="panel" id="preguntas-criticas">
+    <h2>Preguntas críticas para hoy</h2>
+    <p class="sub">Los seis temas ya se conversaron. Esto es lo poco que queda y que conviene cerrar hoy, martes 22, antes del vuelo. Son nueve puntos cortos: tocalos de a uno, sin apuro.</p>
+    <details class="grupo" open>
+      <summary><span class="mas" aria-hidden="true">+</span> Personas y Carranza <span class="cuenta">2 temas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li><strong>El rol real de Fede hoy:</strong> ¿qué hace y qué no hace? Tenemos dos versiones, la de Fede y la tuya, y no coinciden. Dejémoslo claro hoy.</li>
+        <li><strong>Carranza 1745:</strong> ¿dónde está el segundo boleto? ¿Hay comprobantes de pago de las 10 cuotas (recibos o transferencias)? ¿Ya se mandó alguna carta documento o reclamo escrito? ¿Quién guarda los papeles en la oficina?</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Cuentas y teléfono <span class="cuenta">4 temas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li><strong>Disney Plus</strong> (cuenta jorge@averbuj.com.ar): ¿lo dejamos o lo cancelamos?</li>
+        <li><strong>La Nación:</strong> la suscripción quedó suspendida por falta de pago. Arreglamos el pago y cambiamos el mail de la cuenta.</li>
+        <li><strong>Clave de Gmail (passkey):</strong> agregamos una nueva en tu teléfono y sacamos la que falla.</li>
+        <li><strong>Face ID y copia de iCloud:</strong> reactivamos Face ID, lo probamos y dejamos la copia hecha. Son los dos últimos puntos de tu teléfono.</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Salud y viaje <span class="cuenta">2 temas</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li><strong>Tus remedios, con las cajas en la mano:</strong> confirmamos juntos cada versión. Ya quedó confirmado que tu antiagregante es <strong>sin aspirina</strong>.</li>
+        <li><strong>Check-in del vuelo:</strong> confirmamos que ya estás hecho el check-in del TAP TP232 de hoy.</li>
+      </ol></div>
+    </details>
+    <details class="grupo">
+      <summary><span class="mas" aria-hidden="true">+</span> Cinco decisiones, si siguen abiertas <span class="cuenta">5 decisiones</span></summary>
+      <div class="cuerpo"><ol class="q">
+        <li>Documentación de <strong>FECLIBA</strong>: ¿qué falta entregar y quién lo hace?</li>
+        <li><strong>Vida Slow:</strong> ¿liquidación o audiencia SECLO del lunes 28 de diciembre a las 12:00?</li>
+        <li>El esquema de vendedora de <strong>Karina Cardena</strong>: ¿avanza o no?</li>
+        <li><strong>Royal Holiday:</strong> ¿se paga o se disputa?</li>
+        <li><strong>Barcelona, 23 al 29 de diciembre:</strong> ¿cómo se resuelve el conflicto de fechas?</li>
+      </ol></div>
+    </details>
+    <p class="sub" style="margin:14px 0 0">Lo que no se cierre hoy no se pierde: queda anotado para Adriana y para cuando vuelvas a Argentina.</p>
   </div>
 
   <h2 style="margin:26px 0 6px">Los seis frentes</h2>
@@ -458,53 +505,49 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <button class="mosaico" data-ir="frente-1">
       <span class="icono" style="background:var(--teal-bg);color:var(--teal)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
       <span class="titulo">Tu asistente Adriana</span>
-      <span class="pie"><span class="pista"><i style="width:85%;background:var(--teal)"></i></span><b>85%</b></span>
+      <span class="pie"><span class="pista"><i style="width:95%;background:var(--teal)"></i></span><b>95%</b></span>
       <span class="flecha">Entrar →</span>
     </button>
     <button class="mosaico" data-ir="frente-2">
       <span class="icono" style="background:var(--rose-bg);color:var(--rose)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg></span>
       <span class="titulo">Tu salud</span>
-      <span class="pie"><span class="pista"><i style="width:35%;background:var(--rose)"></i></span><b>35%</b></span>
+      <span class="pie"><span class="pista"><i style="width:60%;background:var(--rose)"></i></span><b>60%</b></span>
       <span class="flecha">Entrar →</span>
     </button>
     <button class="mosaico" data-ir="frente-3">
       <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg></span>
       <span class="titulo">Tus empresas</span>
-      <span class="pie"><span class="pista"><i style="width:45%;background:var(--coral)"></i></span><b>45%</b></span>
+      <span class="pie"><span class="pista"><i style="width:70%;background:var(--coral)"></i></span><b>70%</b></span>
       <span class="flecha">Entrar →</span>
     </button>
     <button class="mosaico" data-ir="frente-4">
       <span class="icono" style="background:var(--green-bg);color:var(--green)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg></span>
       <span class="titulo">Mar de las Pampas</span>
-      <span class="pie"><span class="pista"><i style="width:30%;background:var(--green)"></i></span><b>30%</b></span>
+      <span class="pie"><span class="pista"><i style="width:60%;background:var(--green)"></i></span><b>60%</b></span>
       <span class="flecha">Entrar →</span>
     </button>
     <button class="mosaico" data-ir="frente-5">
       <span class="icono" style="background:var(--sky-bg);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg></span>
       <span class="titulo">Tus inversiones</span>
-      <span class="pie"><span class="pista"><i style="width:15%;background:var(--sky)"></i></span><b>15%</b></span>
+      <span class="pie"><span class="pista"><i style="width:50%;background:var(--sky)"></i></span><b>50%</b></span>
       <span class="flecha">Entrar →</span>
     </button>
     <button class="mosaico" data-ir="frente-6">
       <span class="icono" style="background:var(--violet-bg);color:var(--violet)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
       <span class="titulo">Tus próximos 10 años</span>
-      <span class="pie"><span class="pista"><i style="width:20%;background:var(--violet)"></i></span><b>20%</b></span>
+      <span class="pie"><span class="pista"><i style="width:60%;background:var(--violet)"></i></span><b>60%</b></span>
       <span class="flecha">El frente que le da sentido a todos los demás. Entrar →</span>
     </button>
   </div>
 
   <div class="panel">
-    <h2>Para seguir</h2>
-    <p class="sub">Lo que sigue, ordenado por día, Pa. Tocá un ítem para marcarlo cuando esté hecho: queda guardado en tu teléfono. Lo que no tenés acá no se repasa hoy: queda aparte, para cuando vuelvas a Argentina.</p>
-    <p class="label">Hoy, lunes 21</p>
+    <h2>Para seguir hoy</h2>
+    <p class="sub">Día de cierre, Pa. Tocá un ítem para marcarlo cuando esté hecho: queda guardado en tu teléfono. La lista completa de entregas y salidas de hoy está en la pestaña <strong>Pendientes</strong>, abajo de todo.</p>
+    <p class="label">Hoy, martes 22</p>
     <div class="checks">
-      <button class="check" data-check="seguir-vender-pampas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Mar de las Pampas<small>Cómo salió la reunión con los socios, precios claros y quién puede aceptar una oferta.</small></span></button>
-      <button class="check" data-check="seguir-lunes-inversiones" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Tus inversiones, en privado y a tu ritmo<small>Sin apuro y sin mostrar nada que no quieras mostrar.</small></span></button>
-      <button class="check" data-check="seguir-lunes-diez" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Tus próximos 10 años<small>Tu semana ideal y una primera cosa para empezar ya.</small></span></button>
-    </div>
-    <p class="label">Mañana, martes 22</p>
-    <div class="checks">
-      <button class="check" data-check="seguir-cierre-22" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cierre tranquilo<small>Repasar lo logrado y dejar tu teléfono listo antes de tu vuelo.</small></span></button>
+      <button class="check" data-check="seguir-criticas-22" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Repasar las preguntas críticas de arriba<small>Fede, Carranza, tus cuentas, tus remedios con las cajas y el check-in.</small></span></button>
+      <button class="check" data-check="seguir-telefono-22" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Dejar tu teléfono listo<small>Face ID probado y copia de iCloud hecha.</small></span></button>
+      <button class="check" data-check="seguir-cierre-22" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cierre tranquilo y salida 14:30<small>Entregas hechas, salidas cortas y rumbo a Dulles para el vuelo de las 17:25.</small></span></button>
     </div>
     <p class="label">Antes del cierre</p>
     <div class="checks">
@@ -547,14 +590,14 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--teal-bg);color:var(--teal)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>
     <div><div class="kicker">Frente 1 de 6</div><h2>Tu asistente Adriana</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 85 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--teal)" stroke-width="9" stroke-linecap="round" stroke-dasharray="192.3 226.2"/></svg>
-      <div class="centro">85%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 95 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--teal)" stroke-width="9" stroke-linecap="round" stroke-dasharray="214.9 226.2"/></svg>
+      <div class="centro">95%</div>
     </div>
   </div>
   <div class="panel">
     <p class="label">Dónde estamos</p>
-    <p>Ya prepara tu resumen de cada mañana: ayer llegó el primero. Tu teléfono quedó ordenado, con sus chats por tema, y tus grabaciones se procesan solas.</p>
+    <p>Ya está en marcha: prepara tu resumen de cada mañana, tu teléfono quedó ordenado, con sus chats por tema, y tus grabaciones se procesan solas. Solo quedan dos puntos de teléfono para hoy.</p>
     <p class="label">Próximo paso</p>
     <ul class="plain">
       <li><strong>Hoy y mañana</strong> la probás a tu ritmo y dejamos tu teléfono listo antes de tu vuelo.</li>
@@ -579,6 +622,10 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <button class="check" data-check="adriana-primer-resumen" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Primer resumen de la mañana<small>Hecho: ayer llegó el primero, claro y corto, con lo importante del día.</small></span></button>
       <button class="check" data-check="adriana-telefono-ordenado" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Teléfono ordenado<small>Hecho: chats por tema y tus grabaciones en marcha.</small></span></button>
       <button class="check" data-check="adriana-probar-ajustar" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Probarla a tu ritmo y ajustar<small>En curso: pedile lo que necesites y contanos qué te gusta y qué no.</small></span></button>
+      <button class="check" data-check="adriana-faceid" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Face ID: reactivar y probar<small>Hoy, antes del vuelo.</small></span></button>
+      <button class="check" data-check="adriana-icloud" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Copia de iCloud<small>Dejarla hecha hoy.</small></span></button>
+      <button class="check" data-check="adriana-passkey" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Clave de Gmail (passkey)<small>Agregar una nueva en tu teléfono y sacar la que falla.</small></span></button>
+      <button class="check" data-check="adriana-cuentas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Disney Plus y La Nación<small>Disney Plus: decidir si queda o se cancela. La Nación: arreglar el pago suspendido y cambiar el mail de la cuenta.</small></span></button>
     </div>
     <p class="label">Preguntas para charlar</p>
     <p class="intro-q">Lo de ayer ya quedó charlado y cargado, Pa: qué te manda cada mañana, qué no ve, qué resuelve sola y qué te pregunta, y los nombres clave. No hace falta repasarlo. Queda una sola pregunta:</p>
@@ -606,9 +653,9 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--rose-bg);color:var(--rose)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z"/><path d="M6.5 12h3l1.5-3 2 5 1.5-2h3"/></svg></span>
     <div><div class="kicker">Frente 2 de 6</div><h2>Tu salud</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 35 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--rose)" stroke-width="9" stroke-linecap="round" stroke-dasharray="79.2 226.2"/></svg>
-      <div class="centro">35%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 60 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--rose)" stroke-width="9" stroke-linecap="round" stroke-dasharray="135.7 226.2"/></svg>
+      <div class="centro">60%</div>
     </div>
   </div>
   <div class="panel">
@@ -635,7 +682,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
       <button class="check" data-check="salud-turnos" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cargar tus turnos y seguimientos<small>Para que te lleguen en tu resumen de la mañana.</small></span></button>
     </div>
     <p class="label">Tus remedios</p>
-    <p>Acá va a ir tu lista completa, ordenada por momento del día, para que nunca tengas que acordarte de memoria. <strong>La lista exacta la confirmamos juntos con las cajas</strong>, así queda perfecta.</p>
+    <p>Acá va a ir tu lista completa, ordenada por momento del día, para que nunca tengas que acordarte de memoria. <strong>Hoy la confirmamos juntos, con las cajas en la mano.</strong> Ya quedó confirmado que tu antiagregante es sin aspirina.</p>
     <div class="checks">
       <button class="check" data-check="remedios-lista" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Lista de remedios a confirmar con las cajas<small>La revisamos juntos y la dejamos exacta.</small></span></button>
     </div>
@@ -668,9 +715,9 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--coral-bg);color:var(--coral)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/></svg></span>
     <div><div class="kicker">Frente 3 de 6</div><h2>Tus empresas</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 45 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--coral)" stroke-width="9" stroke-linecap="round" stroke-dasharray="101.8 226.2"/></svg>
-      <div class="centro">45%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 70 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--coral)" stroke-width="9" stroke-linecap="round" stroke-dasharray="158.3 226.2"/></svg>
+      <div class="centro">70%</div>
     </div>
   </div>
   <div class="panel">
@@ -755,9 +802,9 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--green-bg);color:var(--green)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M15 8.5c-3.5-1-7 .5-8.5 3.5 3 .5 6-.5 8.5-3.5Z"/><path d="M5 21h13"/></svg></span>
     <div><div class="kicker">Frente 4 de 6</div><h2>Mar de las Pampas</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 30 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="67.9 226.2"/></svg>
-      <div class="centro">30%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 60 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="135.7 226.2"/></svg>
+      <div class="centro">60%</div>
     </div>
   </div>
   <div class="panel">
@@ -765,7 +812,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <p>El módulo quedó renovado y listo, con departamentos y un terreno para vender y alquileres para seguir de cerca.</p>
     <p class="label">Próximo paso</p>
     <ul class="plain">
-      <li><strong>Hoy lunes 21:</strong> cerrar la charla con los socios y salir a vender con precios claros.</li>
+      <li><strong>Ya conversado:</strong> la charla con los socios y la venta quedaron planteadas. Sigue en Argentina, con precios claros y seguimiento de Adriana.</li>
     </ul>
     <p class="label">Lo que hay para vender y alquilar</p>
     <div class="inventario">
@@ -775,12 +822,12 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     </div>
     <p class="label">Para salir a vender</p>
     <div class="checks">
-      <button class="check" data-check="pampas-socios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Cerrar la charla con los socios<small>Todavía no sabemos cómo salió la reunión; lo vemos hoy, lunes 21.</small></span></button>
+      <button class="check" data-check="pampas-socios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Charla con los socios<small>Conversada esta semana. El seguimiento sigue en Argentina.</small></span></button>
       <button class="check" data-check="pampas-precios" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Precios claros para cada departamento y el terreno<small>Definidos por vos, antes de publicar.</small></span></button>
       <button class="check" data-check="pampas-ofertas" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Quién puede aceptar una oferta<small>Para responder rápido cuando aparezca un interesado.</small></span></button>
     </div>
     <p class="label">Preguntas para charlar</p>
-    <p class="intro-q">Para hoy, lunes 21. Tocá el grupo para abrirlo.</p>
+    <p class="intro-q">Ya conversado esta semana. Queda como repaso.</p>
     <details class="grupo">
       <summary><span class="mas" aria-hidden="true">+</span> Mar de las Pampas <span class="cuenta">3 preguntas</span></summary>
       <div class="cuerpo"><ol class="q">
@@ -807,9 +854,9 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--sky-bg);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg></span>
     <div><div class="kicker">Frente 5 de 6</div><h2>Tus inversiones</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 15 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--sky)" stroke-width="9" stroke-linecap="round" stroke-dasharray="33.9 226.2"/></svg>
-      <div class="centro">15%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 50 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--sky)" stroke-width="9" stroke-linecap="round" stroke-dasharray="113.1 226.2"/></svg>
+      <div class="centro">50%</div>
     </div>
   </div>
   <div class="panel">
@@ -817,14 +864,14 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <p>Empezamos a ordenar el tema con calma y en privado, a tu ritmo. Adriana también te va a explicar, de a poco y en simple, ideas básicas para que decidas con información.</p>
     <p class="label">Próximo paso</p>
     <ul class="plain">
-      <li><strong>Hoy lunes 21</strong> lo miramos juntos, sin apuro y en privado. Ningún dato sensible va en esta página.</li>
+      <li><strong>Ya conversado</strong>, sin apuro y en privado. El seguimiento sigue a tu ritmo. Ningún dato sensible va en esta página.</li>
     </ul>
     <p class="label">Cómo va a verse acá</p>
     <div class="privado">
       <p><strong>Tu panorama, en privado.</strong> Cuando vos lo decidas, acá vas a poder ver en una sola mirada si lo que tenés te alcanza para vivir como querés los próximos 10 o 20 años. Sin apuro, sin mostrar nada que no quieras mostrar, y a tu ritmo.</p>
     </div>
     <p class="label">Preguntas para charlar</p>
-    <p class="intro-q">Para hoy, lunes 21, en privado y a tu ritmo. Solo cuando tengas ganas. Tocá el grupo para abrirlo.</p>
+    <p class="intro-q">Ya conversado en privado y a tu ritmo. Queda como repaso, solo cuando tengas ganas.</p>
     <details class="grupo">
       <summary><span class="mas" aria-hidden="true">+</span> Tus inversiones, a tu ritmo <span class="cuenta">3 preguntas</span></summary>
       <div class="cuerpo"><ol class="q">
@@ -851,9 +898,9 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <div class="frente-head">
     <span class="icono" style="background:var(--violet-bg);color:var(--violet)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
     <div><div class="kicker">Frente 6 de 6</div><h2>Tus próximos 10 años</h2></div>
-    <div class="anillo-mini" role="img" aria-label="Avance: 20 por ciento">
-      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--violet)" stroke-width="9" stroke-linecap="round" stroke-dasharray="45.2 226.2"/></svg>
-      <div class="centro">20%</div>
+    <div class="anillo-mini" role="img" aria-label="Avance: 60 por ciento">
+      <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--track)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" style="stroke:var(--violet)" stroke-width="9" stroke-linecap="round" stroke-dasharray="135.7 226.2"/></svg>
+      <div class="centro">60%</div>
     </div>
   </div>
   <div class="panel">
@@ -861,7 +908,7 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <p>Aparecieron las ganas: viajar acompañado, volver a navegar, probar pintar, y cada mañana algo lindo para leer y escuchar. La idea es que las empresas te den tiempo, no que te lo saquen.</p>
     <p class="label">Próximo paso</p>
     <ul class="plain">
-      <li><strong>Hoy lunes 21 y mañana martes 22:</strong> armar tu semana ideal y elegir una primera cosa para empezar ya.</li>
+      <li><strong>Ya conversado:</strong> tu semana ideal quedó armada en borrador. En Argentina elegimos la primera cosa para empezar.</li>
     </ul>
     <p class="label">Tu semana ideal, en construcción</p>
     <div class="resp-grid">
@@ -872,11 +919,11 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     </div>
     <p class="label">Primeros pasos</p>
     <div class="checks">
-      <button class="check" data-check="diez-semana" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Armar tu semana ideal<small>Lunes 21 y martes 22, charlando sin apuro.</small></span></button>
+      <button class="check" data-check="diez-semana" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Armar tu semana ideal<small>Conversada esta semana, sin apuro.</small></span></button>
       <button class="check" data-check="diez-empezar" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Elegir qué se empieza ya<small>Una sola cosa primero: la que más ganas te dé.</small></span></button>
     </div>
     <p class="label">Preguntas para charlar</p>
-    <p class="intro-q">Para hoy lunes 21 y mañana martes 22. Preguntas para pensar en voz alta, sin apuro. Tocá el grupo para abrirlo.</p>
+    <p class="intro-q">Ya conversado esta semana, sin apuro. Queda como repaso para pensar en voz alta.</p>
     <details class="grupo">
       <summary><span class="mas" aria-hidden="true">+</span> Tus próximos 10 años <span class="cuenta">4 preguntas</span></summary>
       <div class="cuerpo"><ol class="q">
@@ -898,9 +945,80 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
   <p class="pista-desliza">Deslizá el dedo hacia la derecha para volver al frente anterior.</p>
 </section>
 
+
+<!-- ================= PENDIENTES DE MANANA ================= -->
+<section class="view" id="vista-pendientes" aria-label="Pendientes de mañana: entregas y cosas para hacer con Jorge">
+  <button class="volver" data-ir="inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg> Volver al inicio</button>
+  <div class="frente-head">
+    <span class="icono" style="background:var(--amber-soft);color:var(--amber)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19 7.5v13H6Z"/><path d="M14.5 3.5v4.5H19M9 12h6M9 15.5h6"/></svg></span>
+    <div><div class="kicker">Martes 22 · día del vuelo</div><h2>Pendientes de mañana</h2></div>
+  </div>
+  <p class="lead" style="margin-top:0">Todo lo que tengo que entregarte, contarte y hacer con vos hoy, en un solo lugar. Tocá cada ítem al hacerlo: queda guardado en este teléfono.</p>
+
+  <div class="panel">
+    <h2>Para entregarte</h2>
+    <p class="sub">En mano, antes de salir para el aeropuerto.</p>
+    <div class="checks">
+      <button class="check" data-check="pend-documentos" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Documentos impresos para el vuelo<small>Informe de vida (13 páginas) y Estrategias del caso Carranza 1745 (15 páginas), para que los leas tranquilo en el avión.</small></span></button>
+      <button class="check" data-check="pend-alicate" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">El alicate de uñas KLIPP<small>Te doy el mío; yo me compro uno nuevo.</small></span></button>
+      <button class="check" data-check="pend-sueteres" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">La bolsa de suéteres<small>Los suéteres que compraste y quedaron en casa: llevarla y entregártela.</small></span></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Para contarte: lo que gasté por vos</h2>
+    <p class="sub">El total y el detalle, para que quede claro entre nosotros.</p>
+    <div class="resp-grid">
+      <div class="resp"><b>US$305.56</b><span>Pedido de Amazon del 17 de diciembre: el RecDot, el magnesio y el resto de tus compras.</span></div>
+      <div class="resp"><b>US$15.00</b><span>El alicate de uñas KLIPP.</span></div>
+      <div class="resp"><b>US$320.56 en total</b><span>Eso es lo que me devolvés. El hotel lo pagaste vos. Los auriculares extra (US$73.14) los devuelvo: te quedás solo con el RecDot.</span></div>
+    </div>
+    <div class="checks" style="margin-top:14px">
+      <button class="check" data-check="pend-gastos-contados" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Ya te conté el detalle de los US$320.56</span></button>
+      <button class="check" data-check="pend-reembolso" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Reembolso recibido: US$320.56</span></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Salidas cortas de hoy</h2>
+    <p class="sub">Dos vueltas cortas que querés hacer, con tiempo de sobra antes de salir para Dulles.</p>
+    <div class="checks">
+      <button class="check" data-check="pend-traderjoes" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Trader Joe's<small>Comprar eso que querés llevarte.</small></span></button>
+      <button class="check" data-check="pend-bestbuy" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Best Buy: anteojos Meta<small>Mirar los Ray-Ban Meta con calma, sin obligación de comprar.</small></span></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Tu vuelo y la salida</h2>
+    <p class="sub">Revisamos el estado del vuelo durante el día y salimos con margen.</p>
+    <div class="vuelo-card">
+      <p class="label" style="margin-top:0">TAP TP232 · Dulles (IAD) a Lisboa</p>
+      <p class="hora">Hoy 17:25</p>
+      <p style="color:var(--muted);margin:0">Confirmar durante el día que el vuelo sigue en horario y que tu check-in está hecho.</p>
+    </div>
+    <div class="timeline">
+      <div class="t"><b>12:00</b><span><strong>Checkout del hotel</strong> (Hilton Garden Inn Shirlington), a más tardar al mediodía.</span></div>
+      <div class="t"><b>14:30</b><span><strong>Salimos de Shirlington</strong> rumbo a Dulles. Te llevo yo.</span></div>
+      <div class="t"><b>17:25</b><span><strong>Despega el TP232</strong> a Lisboa (llega 5:35 hora de Lisboa).</span></div>
+    </div>
+    <div class="checks" style="margin-top:14px">
+      <button class="check" data-check="pend-checkin" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Check-in confirmado</span></button>
+      <button class="check" data-check="pend-estado-vuelo" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Estado del vuelo revisado hoy<small>Que el TP232 siga en horario antes de salir.</small></span></button>
+      <button class="check" data-check="pend-checkout" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Checkout del hotel hecho (antes de las 12:00)</span></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Después del aeropuerto</h2>
+    <div class="checks">
+      <button class="check" data-check="pend-mensaje" aria-pressed="false"><span class="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">Enviarte mi mensaje de despedida<small>El borrador ya está aprobado: gracias por la visita y por este tiempo juntos, y la invitación a volver en marzo para el cumpleaños de Milo. Te lo mando después de dejarte en el aeropuerto.</small></span></button>
+    </div>
+  </div>
+</section>
+
 <footer>
   <p><strong>Cómo funciona todo esto.</strong> Cada conversación que grabemos esta semana se transcribe y alimenta tu sistema de memoria personal, el mismo que va a usar tu asistente. Así, lo que hablemos acá no se pierde: queda ordenado, en español, en tu propio Google Drive.</p>
-  <p>Vos decidís qué se guarda y qué no. Este centro de control va a crecer de a poco: primero lo que ves hoy, y ahora que Adriana ya está en marcha, tu resumen de cada mañana y todo actualizado para vos. Descansá, Pa: lo hacemos paso a paso y a tu ritmo.</p>
+  <p>Vos decidís qué se guarda y qué no. Ahora que Adriana ya está en marcha, tu resumen de cada mañana sigue cuando vuelvas a casa, y todo esto sigue funcionando a la distancia. Buen viaje, Pa.</p>
 </footer>
 </main>
 
@@ -913,12 +1031,13 @@ nav.inferior button.activo{background:var(--card2);color:var(--amber)}
     <button data-ir="frente-4" aria-label="Frente 4: Mar de las Pampas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-5 .5-9 2-12.5"/><path d="M15 8.5C13 5.5 9.5 4.5 6 5.5c2.5 2 5.5 3 9 3Z"/><path d="M15 8.5c.5-3.5 3-6 6.5-6.5-1 3-3 5.5-6.5 6.5Z"/><path d="M5 21h13"/></svg>Pampas</button>
     <button data-ir="frente-5" aria-label="Frente 5: inversiones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg>Inversión</button>
     <button data-ir="frente-6" aria-label="Frente 6: próximos 10 años"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>10 años</button>
+    <button data-ir="pendientes" aria-label="Pendientes de mañana: entregas, salidas y vuelo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19 7.5v13H6Z"/><path d="M14.5 3.5v4.5H19M9 12h6M9 15.5h6"/></svg>Pendientes</button>
   </div>
 </nav>
 
 <script>
 (function(){
-  var vistas = ['inicio','frente-1','frente-2','frente-3','frente-4','frente-5','frente-6'];
+  var vistas = ['inicio','frente-1','frente-2','frente-3','frente-4','frente-5','frente-6','pendientes'];
   var actual = 'inicio';
 
   function mostrar(nombre, empujar){
